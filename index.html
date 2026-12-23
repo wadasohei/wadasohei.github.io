@@ -127,6 +127,11 @@
       font-family:inherit;
       cursor:pointer;
     }
+    /* On a touch screen, show which logo tile is linked to the tapped cell. */
+    #elements .table.is-touch-preview #name-elements span.highlight {
+      outline:1px solid var(--primary);
+      outline-offset:2px;
+    }
     /* O and He already have published research articles. */
     #elements #name-elements span.research-linked,
     #elements #name-elements span.highlight {

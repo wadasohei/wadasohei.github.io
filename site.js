@@ -103,13 +103,18 @@ if (nameButton && nameElements) {
   let scanSymbol = null;
   let scanTimer = null;
   let hideTimer = null;
+  // タップ時だけ、遷移前に名前の仕掛けを見せる。
+  const touchPreviewDelay = 750;
+  let touchSymbol = null;
+  let touchPreviewTimer = null;
 
   function renderName() {
-    const visible = pinned || revealed || nameHover || !!cellFocus || logoHover || scanning;
-    const active = scanning ? scanSymbol : logoSymbol || cellHover || cellFocus;
+    const visible = pinned || revealed || nameHover || !!cellFocus || logoHover || scanning || !!touchSymbol;
+    const active = touchSymbol || (scanning ? scanSymbol : logoSymbol || cellHover || cellFocus);
     nameElements.hidden = !visible;
     nameButton.setAttribute('aria-expanded', String(visible));
     periodicTable.classList.toggle('is-scanning', scanning);
+    periodicTable.classList.toggle('is-touch-preview', !!touchSymbol);
     for (const symbol of sequence) {
       elementCells.get(symbol)?.classList.toggle('name-highlight', active === symbol);
     }
@@ -124,13 +129,41 @@ if (nameButton && nameElements) {
   }
   function scheduleHide() {
     clearTimeout(hideTimer);
-    if (pinned || nameHover || tableHover || logoHover || cellFocus) return;
+    if (pinned || nameHover || tableHover || logoHover || cellFocus || touchSymbol) return;
     // 名前から周期表へ移動する間、ロゴが消えないよう短い猶予を設ける。
     hideTimer = setTimeout(() => {
       revealed = false;
       renderName();
     }, 700);
   }
+  function clearTouchPreview() {
+    clearTimeout(touchPreviewTimer);
+    touchPreviewTimer = null;
+    touchSymbol = null;
+  }
+
+  function previewTouch(symbol, href) {
+    clearTouchPreview();
+    clearTimeout(hideTimer);
+    stopScan();
+    touchSymbol = symbol;
+    renderName();
+    touchPreviewTimer = setTimeout(() => {
+      clearTouchPreview();
+      renderName();
+      scheduleHide();
+      // 既存のページ内リンクで遷移。CSSのsmooth scrollと固定ヘッダーの
+      // scroll-paddingが適用され、履歴やURLのハッシュも通常通り保持される。
+      if (href) {
+        if (window.location.hash === href) {
+          document.getElementById(href.slice(1))?.scrollIntoView({block:'start'});
+        } else {
+          window.location.hash = href;
+        }
+      }
+    }, touchPreviewDelay);
+  }
+
   function stopScan() {
     clearTimeout(scanTimer);
     scanning = false;
@@ -197,6 +230,24 @@ if (nameButton && nameElements) {
       renderName();
       scheduleHide();
     });
+    // click が MouseEvent として届く環境でも、直前の実際の入力を参照する。
+    let lastPointerType = '';
+    cell.addEventListener('pointerdown', event => {
+      lastPointerType = event.pointerType;
+    });
+    cell.addEventListener('pointercancel', () => { lastPointerType = ''; });
+    cell.addEventListener('click', event => {
+      const isTouch = event.pointerType === 'touch' ||
+        (lastPointerType === 'touch' && event.detail > 0);
+      lastPointerType = '';
+      if (!isTouch || event.defaultPrevented || event.metaKey || event.ctrlKey ||
+          event.shiftKey || event.altKey) return;
+      const href = cell.getAttribute('href');
+      // O/He はタップ1回で遅延遷移。S/I はロゴ表示のみ（リンクなし）。
+      if (href && !href.startsWith('#')) return;
+      event.preventDefault();
+      previewTouch(symbol, href);
+    });
     cell.addEventListener('focus', () => {
       if (cell.matches(':focus-visible')) {
         cellFocus = symbol;
@@ -245,13 +296,21 @@ if (nameButton && nameElements) {
   nameElements.addEventListener('blur', scheduleHide);
 
   function dismissName() {
+    clearTouchPreview();
     clearTimeout(hideTimer);
     pinned = revealed = nameHover = tableHover = logoHover = false;
     cellHover = cellFocus = logoSymbol = null;
     stopScan();
   }
   document.addEventListener('pointerdown', event => {
-    if (!nameButton.contains(event.target) && !periodicTable.contains(event.target)) dismissName();
+    if (!nameButton.contains(event.target) && !periodicTable.contains(event.target)) {
+      dismissName();
+    } else if (touchSymbol && !elementCells.get(touchSymbol)?.contains(event.target)) {
+      // 待ち時間中に別の操作を始めた場合は、意図しない遷移を防ぐ。
+      clearTouchPreview();
+      renderName();
+      scheduleHide();
+    }
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
@@ -263,7 +322,7 @@ if (nameButton && nameElements) {
   motion.addEventListener('change', () => { if (motion.matches) stopScan(); });
 }
 
-// Ti だけに予告を表示。S・I・Xe にはクリック時の処理を設定しない。
+// Ti だけに予告を表示。S・I・Xe から研究解説へは遷移しない。
 const dialog = document.getElementById('ti-preview');
 const titanium = document.querySelector('button[aria-controls="ti-preview"]');
 titanium?.addEventListener('click', () => dialog.showModal());
