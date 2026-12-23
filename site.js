@@ -96,7 +96,16 @@ if (typeof papers !== 'undefined') {
     }
     for (const [year, authors, title, journal, vol, pages, doi] of entries) {
       const li = el('li');
-      const link = el('a',title,'title');
+      const link = el('a','','title');
+      // Render Unicode superscript digits with ordinary font glyphs.
+      const superscriptDigits = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+      for (const part of title.split(/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/u)) {
+        if (/^[⁰¹²³⁴⁵⁶⁷⁸⁹]+$/u.test(part)) {
+          link.append(el('sup', Array.from(part, digit => superscriptDigits.indexOf(digit)).join('')));
+        } else {
+          link.append(part);
+        }
+      }
       link.href = 'https://doi.org/' + doi;
       const byline = el('div','','byline');
       for (const part of authors.split(/(Sohei Wada)/)) {
