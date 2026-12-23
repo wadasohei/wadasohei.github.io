@@ -104,8 +104,9 @@ if (nameButton && nameElements) {
   let scanSymbol = null;
   let scanTimer = null;
   let hideTimer = null;
-  // タップ時だけ、遷移前に名前の仕掛けを見せる。
-  const touchPreviewDelay = 750; // SOHeI と年代測定ペアで共通
+  // 研究解説への遷移前に、名前や年代測定ペアを認識できる時間を設ける。
+  const touchPreviewDelay = 750;
+  const clickPreviewDelay = 500;
   let touchSymbol = null;
   let touchPreviewTimer = null;
 
@@ -146,7 +147,7 @@ if (nameButton && nameElements) {
     renderPair();
   }
 
-  function previewTouch(symbol, href) {
+  function previewSelection(symbol, href, delay) {
     clearTouchPreview();
     clearTimeout(hideTimer);
     stopScan();
@@ -167,7 +168,7 @@ if (nameButton && nameElements) {
           window.location.hash = href;
         }
       }
-    }, touchPreviewDelay);
+    }, delay);
   }
 
   function stopScan() {
@@ -249,7 +250,7 @@ if (nameButton && nameElements) {
     });
   }
 
-  // タッチ操作は SOHeI と年代測定ペアで共通化。
+  // SOHeI と年代測定ペアのタップ、および研究リンクの通常クリック。
   for (const symbol of new Set([...sequence, ...pairedSymbols])) {
     const cell = elementCells.get(symbol);
     if (!cell) continue;
@@ -263,13 +264,14 @@ if (nameButton && nameElements) {
       const isTouch = event.pointerType === 'touch' ||
         (lastPointerType === 'touch' && event.detail > 0);
       lastPointerType = '';
-      if (!isTouch || event.defaultPrevented || event.metaKey || event.ctrlKey ||
-          event.shiftKey || event.altKey) return;
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey ||
+          event.shiftKey || event.altKey || (event.button != null && event.button !== 0)) return;
       const href = cell.getAttribute('href');
-      // 研究リンクはタップ1回で遅延遷移。リンク未設定の元素は強調のみ。
-      if (href && !href.startsWith('#')) return;
+      // リンク未設定の元素は従来通りタップ時の強調のみ。
+      // 研究リンクはマウスとタッチの両方で、強調表示の後に遷移する。
+      if (href ? !href.startsWith('#') : !isTouch) return;
       event.preventDefault();
-      previewTouch(symbol, href);
+      previewSelection(symbol, href, isTouch ? touchPreviewDelay : clickPreviewDelay);
     });
   }
 
