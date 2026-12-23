@@ -79,29 +79,6 @@
     }
     #cv .memberships > li {display:list-item}
     #cv .memberships > li + li {margin-top:.26rem}
-    /* A small affiliation mark, with the original artwork for each theme. */
-    .profile-list .affiliation-details {
-      display:grid;
-      grid-template-columns:minmax(0,1fr) clamp(65px,11vw,86px);
-      gap:0 1.15rem;
-      align-items:center;
-    }
-    .affiliation-logo {
-      display:block;
-      width:100%;
-      line-height:0;
-    }
-    .affiliation-logo img {
-      width:100%;
-      height:auto;
-    }
-    .affiliation-logo .logo-dark {display:block}
-    .affiliation-logo .logo-light {display:none}
-    :root[data-theme="light"] .affiliation-logo .logo-dark {display:none}
-    :root[data-theme="light"] .affiliation-logo .logo-light {display:block}
-    @media(max-width:410px) {
-      .profile-list .affiliation-details {gap:0 .7rem}
-    }
     /* Periodic-table interactions: colours only, no change to the idle design. */
     #elements {
       --pair-glow:#526E99;
@@ -357,13 +334,7 @@
     <section id="about">
       <h2 lang="en">About</h2>
       <dl class="profile-list">
-        <dt>Affiliation</dt><dd class="affiliation-details">
-          <span class="affiliation-text"><a href="https://curation.isas.jaxa.jp/en/about/">Astromaterials Science Research Group</a><br>Institute of Space and Astronautical Science, Japan Aerospace Exploration Agency</span>
-          <span class="affiliation-logo" aria-hidden="true">
-            <img class="logo-dark" src="images/JAXA_logo-01_gr.webp" alt="" width="2048" height="1229">
-            <img class="logo-light" src="images/JAXA_logo_01_bl.webp" alt="" width="2048" height="1229">
-          </span>
-        </dd>
+        <dt>Affiliation</dt><dd><a href="https://curation.isas.jaxa.jp/en/about/">Astromaterials Science Research Group</a><br>Institute of Space and Astronautical Science, Japan Aerospace Exploration Agency</dd>
         <dt>Position</dt><dd>JAXA Aerospace Project Research Associate</dd>
         <dt>Degree</dt><dd>PhD, Hokkaido University, June 2025</dd>
         <dt>Research fields</dt><dd>Cosmochemistry</dd>

@@ -77,29 +77,6 @@
     }
     #cv .memberships > li {display:list-item}
     #cv .memberships > li + li {margin-top:.26rem}
-    /* A small affiliation mark, with the original artwork for each theme. */
-    .profile-list .affiliation-details {
-      display:grid;
-      grid-template-columns:minmax(0,1fr) clamp(65px,11vw,86px);
-      gap:0 1.15rem;
-      align-items:center;
-    }
-    .affiliation-logo {
-      display:block;
-      width:100%;
-      line-height:0;
-    }
-    .affiliation-logo img {
-      width:100%;
-      height:auto;
-    }
-    .affiliation-logo .logo-dark {display:block}
-    .affiliation-logo .logo-light {display:none}
-    :root[data-theme="light"] .affiliation-logo .logo-dark {display:none}
-    :root[data-theme="light"] .affiliation-logo .logo-light {display:block}
-    @media(max-width:410px) {
-      .profile-list .affiliation-details {gap:0 .7rem}
-    }
     /* Periodic-table interactions: colours only, no change to the idle design. */
     #elements {
       --pair-glow:#526E99;
@@ -355,13 +332,7 @@
     <section id="about">
       <h2 lang="en">About</h2>
       <dl class="profile-list">
-        <dt>所属</dt><dd class="affiliation-details">
-          <span class="affiliation-text">宇宙航空研究開発機構 宇宙科学研究所<br><a href="https://curation.isas.jaxa.jp/about/">地球外物質研究グループ</a></span>
-          <span class="affiliation-logo" aria-hidden="true">
-            <img class="logo-dark" src="../images/JAXA_logo-01_gr.webp" alt="" width="2048" height="1229">
-            <img class="logo-light" src="../images/JAXA_logo_01_bl.webp" alt="" width="2048" height="1229">
-          </span>
-        </dd>
+        <dt>所属</dt><dd>宇宙航空研究開発機構 宇宙科学研究所<br><a href="https://curation.isas.jaxa.jp/about/">地球外物質研究グループ</a></dd>
         <dt>職名</dt><dd>宇宙航空プロジェクト研究員</dd>
         <dt>学位</dt><dd>博士（理学）、北海道大学、2025年6月</dd>
         <dt>研究分野</dt><dd>宇宙化学</dd>
