@@ -37,6 +37,24 @@
   <script defer src="../publications.js"></script>
   <script defer src="../talks.js"></script>
   <script defer src="../site.js"></script>
+  <style>
+    /* Keep the activities and CV entries aligned with Teaching. */
+    #activities .meta, #awards-list .meta {line-height:1.55; margin-top:.15em}
+    #cv #awards-list li {grid-template-columns:13rem minmax(0,1fr);gap:1.2rem;line-height:1.65}
+    #cv #awards-list li+li {margin-top:1.15rem}
+    #activities .term, #awards-list .term {white-space:nowrap}
+    #activities h2:lang(ja) {font-size:1.4rem;font-weight:300}
+    @media(max-width:735px){
+      #cv #awards-list li {grid-template-columns:1fr;gap:.15rem}
+    }
+    @media(max-width:700px){
+      .top .utilities {order:-1;margin-left:auto}
+      .top nav {width:100%;justify-content:space-between;gap:.15rem .3rem}
+    }
+    @media(max-width:410px){
+      .top nav {display:grid;grid-template-columns:repeat(4,auto);gap:0 .35rem;font-size:.84rem}
+    }
+  </style>
 </head>
 <body id="top">
   <header class="top">
@@ -46,6 +64,7 @@
       <a href="#publications">Publications</a>
       <a href="#talks">Talks</a>
       <a href="#teaching">Teaching</a>
+      <a href="#activities">Activities</a>
       <a href="#cv">CV</a>
     </nav>
     <div class="utilities">
@@ -298,11 +317,29 @@
     <section id="teaching">
       <h2 lang="en">Teaching</h2>
       <ul class="courses">
-        <li><span class="term">2026年〜現在</span><div><span class="course">地球科学概論I</span><span class="role">（非常勤講師）</span><div class="meta">慶應義塾大学 理工学部</div></div></li>
-        <li><span class="term">2021年10月〜2022年2月</span><div><span class="course">地球惑星科学実験Ⅲ</span><span class="role">（TA、実験補助）</span><div class="meta">北海道大学理学部地球惑星科学科</div></div></li>
-        <li><span class="term">2021年4月〜2021年9月</span><div><span class="course">地球惑星科学セミナー</span><span class="role">（TF、授業補助）</span><div class="meta">北海道大学理学部地球惑星科学科</div></div></li>
-        <li><span class="term">2020年4月〜2020年9月</span><div><span class="course">地球惑星物質科学実習</span><span class="role">（TA、実習補助）</span><div class="meta">北海道大学理学部地球惑星科学科</div></div></li>
-        <li><span class="term">2019年10月〜2020年2月</span><div><span class="course">地球惑星科学概論2</span><span class="role">（TA、授業補助）</span><div class="meta">北海道大学</div></div></li>
+        <li><span class="term">2026年〜現在</span><div><span class="course">非常勤講師</span><div class="meta">地球科学概論I</div><div class="meta">慶應義塾大学 理工学部</div></div></li>
+        <li><span class="term">2021年10月〜2022年2月</span><div><span class="course">TA</span><div class="meta">地球惑星科学実験Ⅲ（実験補助）</div><div class="meta">北海道大学理学部地球惑星科学科</div></div></li>
+        <li><span class="term">2021年4月〜2021年9月</span><div><span class="course">TF</span><div class="meta">地球惑星科学セミナー（授業補助）</div><div class="meta">北海道大学理学部地球惑星科学科</div></div></li>
+        <li><span class="term">2020年4月〜2020年9月</span><div><span class="course">TA</span><div class="meta">地球惑星物質科学実習（実習補助）</div><div class="meta">北海道大学理学部地球惑星科学科</div></div></li>
+        <li><span class="term">2019年10月〜2020年2月</span><div><span class="course">TA</span><div class="meta">地球惑星科学概論2（授業補助）</div><div class="meta">北海道大学</div></div></li>
+      </ul>
+    </section>
+    <section id="activities">
+      <h2>その他の活動</h2>
+      <ul class="courses">
+        <li>
+          <time class="term" datetime="2027-01-15">2027年1月15日</time>
+          <div><span class="course">講師</span>
+            <div class="meta">「太陽系最古の物質に含まれる鉱物のTi価数状態分析」</div>
+            <div class="meta">日本電子 第9回SXESスクール、連合会館</div>
+          </div>
+        </li>
+        <li>
+          <time class="term" datetime="2026-09-30">2026年9月30日</time>
+          <div><span class="course">取材協力 <a href="https://shogakukan-comic.jp/book?isbn=9784098641079">『スノウボールアース』第12巻</a></span>
+            <div class="meta">辻次夕日郎（著）、小学館</div>
+          </div>
+        </li>
       </ul>
     </section>
     <section id="cv">
@@ -321,6 +358,40 @@
         <li><span>2019年–2025年</span><span>北海道大学大学院 理学院 自然史科学専攻</span></li>
         <li><span>2014年–2019年</span><span>北海道大学 理学部 地球惑星科学科</span></li>
         <li><span>2017年</span><span>イルクーツク国立大学（交換留学）</span></li>
+      </ul>
+
+      <h3 id="awards">受賞</h3>
+      <ul id="awards-list" aria-labelledby="awards">
+        <li>
+          <span class="term">2021年6月</span>
+          <div>第一種奨学金 特に優れた業績による奨学金返還全額免除
+            <div class="meta">日本学生支援機構</div>
+          </div>
+        </li>
+        <li>
+          <span class="term">2021年4月</span>
+          <div>理学院優秀研究奨励賞
+            <div class="meta">北海道大学大学院理学院</div>
+          </div>
+        </li>
+        <li>
+          <span class="term">2021年2月5日</span>
+          <div>修士論文最優秀発表賞
+            <div class="meta">北海道大学</div>
+          </div>
+        </li>
+        <li>
+          <span class="term">2019年11月6日</span>
+          <div>最優秀ポスター発表賞
+            <div class="meta">日本質量分析学会 同位体比部会</div>
+          </div>
+        </li>
+        <li>
+          <span class="term">2019年9月19日</span>
+          <div>学生奨励賞（口頭発表）
+            <div class="meta">日本地球化学会年会、3A13</div>
+          </div>
+        </li>
       </ul>
 
       <h3>所属学会</h3>

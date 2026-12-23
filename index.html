@@ -37,6 +37,24 @@
   <script defer src="publications.js"></script>
   <script defer src="talks.js"></script>
   <script defer src="site.js"></script>
+  <style>
+    /* Keep the activities and CV entries aligned with Teaching. */
+    #activities .meta, #awards-list .meta {line-height:1.55; margin-top:.15em}
+    #cv #awards-list li {grid-template-columns:13rem minmax(0,1fr);gap:1.2rem;line-height:1.65}
+    #cv #awards-list li+li {margin-top:1.15rem}
+    #activities .term, #awards-list .term {white-space:nowrap}
+    #activities h2:lang(ja) {font-size:1.4rem;font-weight:300}
+    @media(max-width:735px){
+      #cv #awards-list li {grid-template-columns:1fr;gap:.15rem}
+    }
+    @media(max-width:700px){
+      .top .utilities {order:-1;margin-left:auto}
+      .top nav {width:100%;justify-content:space-between;gap:.15rem .3rem}
+    }
+    @media(max-width:410px){
+      .top nav {display:grid;grid-template-columns:repeat(4,auto);gap:0 .35rem;font-size:.84rem}
+    }
+  </style>
 </head>
 <body id="top">
   <header class="top">
@@ -46,6 +64,7 @@
       <a href="#publications">Publications</a>
       <a href="#talks">Talks</a>
       <a href="#teaching">Teaching</a>
+      <a href="#activities">Activities</a>
       <a href="#cv">CV</a>
     </nav>
     <div class="utilities">
@@ -246,7 +265,7 @@
         <div>
           <h4 lang="en">Wada et al. (<a href="https://doi.org/10.1111/maps.14346">2025</a>, <a href="https://doi.org/10.1111/maps.70161">2026</a>)</h4>
           <p>Gas-rich meteorites contain abundant noble gases implanted by the solar wind. They are thought to originate from the regolith, a layer of loose material covering the surfaces of their parent bodies. I sought to determine whether the spatial distribution of these gases could reveal how the surfaces of their parent bodies evolved.</p>
-          <p>I developed a helium isotope imaging technique based on time-of-flight secondary neutral mass spectrometry (TOF-SNMS). Using this technique, I visualized the spatial distribution of solar wind helium in the gas-rich carbonaceous chondrite Northwest Africa 801. I found that particles containing solar wind helium form a distinct network within the meteorite’s matrix. This distribution suggests that space-weathered particles were transported from the surface into the subsurface of the parent body.</p>
+          <p>I developed a helium isotope imaging technique based on time-of-flight secondary neutral mass spectrometry (TOF-SNMS). Using this technique, I visualized the spatial distribution of solar wind helium in the gas-rich carbonaceous chondrite Northwest Africa 801. I found that isolated grains containing solar wind helium form a distinct network within the fine-grained matrix. This distribution suggests that space-weathered particles were transported from the surface into the subsurface of the parent body.</p>
           <a class="back" href="#elements">↑ Back to the periodic table</a>
         </div>
       </article>
@@ -299,11 +318,29 @@
     <section id="teaching">
       <h2 lang="en">Teaching</h2>
       <ul class="courses">
-        <li><span class="term">2026–present</span><div><span class="course">Introduction to Earth Science I</span><span class="role"> (Part-time Lecturer)</span><div class="meta">Faculty of Science and Technology, Keio University</div></div></li>
-        <li><span class="term">Oct 2021 – Feb 2022</span><div><span class="course">Laboratory in Earth and Planetary Sciences III</span><span class="role"> (TA, laboratory instruction)</span><div class="meta">Department of Earth and Planetary Sciences, Faculty of Science, Hokkaido University</div></div></li>
-        <li><span class="term">Apr 2021 – Sep 2021</span><div><span class="course">Earth and Planetary Science Seminar</span><span class="role"> (TF, classroom support)</span><div class="meta">Department of Earth and Planetary Sciences, Faculty of Science, Hokkaido University</div></div></li>
-        <li><span class="term">Apr 2020 – Sep 2020</span><div><span class="course">Practical Training in Earth and Planetary Materials Science</span><span class="role"> (TA, practical instruction)</span><div class="meta">Department of Earth and Planetary Sciences, Faculty of Science, Hokkaido University</div></div></li>
-        <li><span class="term">Oct 2019 – Feb 2020</span><div><span class="course">Introduction to Earth and Planetary Sciences II</span><span class="role"> (TA, classroom support)</span><div class="meta">Hokkaido University</div></div></li>
+        <li><span class="term">2026–present</span><div><span class="course">Part-time Lecturer</span><div class="meta">Introduction to Earth Science I</div><div class="meta">Faculty of Science and Technology, Keio University</div></div></li>
+        <li><span class="term">Oct 2021 – Feb 2022</span><div><span class="course">Teaching Assistant (TA)</span><div class="meta">Laboratory in Earth and Planetary Sciences III (laboratory instruction)</div><div class="meta">Department of Earth and Planetary Sciences, Faculty of Science, Hokkaido University</div></div></li>
+        <li><span class="term">Apr 2021 – Sep 2021</span><div><span class="course">Teaching Fellow (TF)</span><div class="meta">Earth and Planetary Science Seminar (classroom support)</div><div class="meta">Department of Earth and Planetary Sciences, Faculty of Science, Hokkaido University</div></div></li>
+        <li><span class="term">Apr 2020 – Sep 2020</span><div><span class="course">Teaching Assistant (TA)</span><div class="meta">Practical Training in Earth and Planetary Materials Science (practical instruction)</div><div class="meta">Department of Earth and Planetary Sciences, Faculty of Science, Hokkaido University</div></div></li>
+        <li><span class="term">Oct 2019 – Feb 2020</span><div><span class="course">Teaching Assistant (TA)</span><div class="meta">Introduction to Earth and Planetary Sciences II (classroom support)</div><div class="meta">Hokkaido University</div></div></li>
+      </ul>
+    </section>
+    <section id="activities">
+      <h2>Other Activities</h2>
+      <ul class="courses">
+        <li>
+          <time class="term" datetime="2027-01-15">Jan 15, 2027</time>
+          <div><span class="course">Lecturer</span>
+            <div class="meta">Analysis of Ti valence states in minerals from the oldest materials in the Solar System</div>
+            <div class="meta">9th JEOL SXES School, Rengo Kaikan</div>
+          </div>
+        </li>
+        <li>
+          <time class="term" datetime="2026-09-30">Sep 30, 2026</time>
+          <div><span class="course">Research cooperation for <a href="https://shogakukan-comic.jp/book?isbn=9784098641079"><i>Snowball Earth</i>, Vol. 12</a></span>
+            <div class="meta">Yuhiro Tsujitsugu, Shogakukan</div>
+          </div>
+        </li>
       </ul>
     </section>
     <section id="cv">
@@ -322,6 +359,40 @@
         <li><span>2019–2025</span><span>Department of Natural History Sciences, Graduate School of Science, Hokkaido University</span></li>
         <li><span>2014–2019</span><span>Department of Earth and Planetary Sciences, School of Science, Hokkaido University</span></li>
         <li><span>2017</span><span>Exchange student, Irkutsk State University</span></li>
+      </ul>
+
+      <h3 id="awards">Awards</h3>
+      <ul id="awards-list" aria-labelledby="awards">
+        <li>
+          <span class="term">Jun 2021</span>
+          <div>Full Repayment Exemption for Outstanding Achievement (Type 1 Scholarship Loan)
+            <div class="meta">Japan Student Services Organization (JASSO)</div>
+          </div>
+        </li>
+        <li>
+          <span class="term">Apr 2021</span>
+          <div>Research Encouragement Award for Outstanding Achievement
+            <div class="meta">Graduate School of Science, Hokkaido University</div>
+          </div>
+        </li>
+        <li>
+          <span class="term">Feb 5, 2021</span>
+          <div>Best Master’s Thesis Presentation Award
+            <div class="meta">Hokkaido University</div>
+          </div>
+        </li>
+        <li>
+          <span class="term">Nov 6, 2019</span>
+          <div>Best Poster Presentation Award
+            <div class="meta">Isotope Ratio Division, Mass Spectrometry Society of Japan</div>
+          </div>
+        </li>
+        <li>
+          <span class="term">Sep 19, 2019</span>
+          <div>Student Encouragement Award (Oral Presentation)
+            <div class="meta">Annual Meeting of the Geochemical Society of Japan, 3A13</div>
+          </div>
+        </li>
       </ul>
 
       <h3>Memberships</h3>
