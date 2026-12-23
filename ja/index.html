@@ -61,22 +61,23 @@
     :root[data-theme="light"] #elements {
       --pair-glow:#AFC2E1;
       --pair-glow-ink:#233953;
+      /* A cooler, blue-based palette for the periodic table only. */
+      --primary:#102B49;
+      --primary-ink:#F5F7FA;
+      --rule:#ADB9C7;
+      --symbol:#52647A;
     }
     /* Name-only elements retain a softer fill until a research article is available. */
     #elements {
       --name-only:#C4C8D8;
     }
     :root[data-theme="light"] #elements {
-      --name-only:#41445D;
+      --name-only:#3D5C7C;
     }
     #elements .element.name-only {
       background:var(--name-only);
       border-color:var(--name-only);
       color:var(--primary-ink);
-    }
-    #elements .table.is-scanning .element.name-only.name-highlight {
-      background:var(--primary);
-      border-color:var(--primary);
     }
     #elements .element.pair-partner {
       background:var(--pair-glow);
@@ -104,6 +105,16 @@
     #elements #name-elements span.research-linked,
     #elements #name-elements span.highlight {
       background:var(--primary);
+      color:var(--primary-ink);
+    }
+    /* Name-only logo tiles use exactly the same fill as their table cells
+       when highlighted, even during the scan. */
+    #elements #name-elements span.name-only:not(.highlight) {
+      background:var(--secondary);
+      color:var(--secondary-ink);
+    }
+    #elements #name-elements span.name-only.highlight {
+      background:var(--name-only);
       color:var(--primary-ink);
     }
     #elements .table.is-scanning #name-elements span:not(.highlight) {
@@ -158,7 +169,7 @@
     <figure id="elements" aria-label="周期表から研究を探す">
       <div class="table">
         <button type="button" id="name-elements" hidden aria-label="S・O・He・I で Sohei（スキャンを再生）">
-          <span>S</span><span class="research-linked">O</span><span class="research-linked">He</span><span>I</span>
+          <span class="name-only">S</span><span class="research-linked">O</span><span class="research-linked">He</span><span class="name-only">I</span>
         </button>
         <span class="element" style="grid-area:1/1">H</span>
         <a class="element primary" style="grid-area:1/18" href="#helium" aria-label="He · ヘリウムの研究紹介">He</a>
