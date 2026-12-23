@@ -35,7 +35,7 @@ if (stickyHeader) {
 // 研究が進んだら、該当する行のコメントを外すだけで連動を追加できる。
 const isotopePairs = [
   ['Al', 'Mg'], // 26Al–26Mg
-  // ['Mn', 'Cr'], // 53Mn–53Cr
+  ['Mn', 'Cr'], // 53Mn–53Cr
   // ['I', 'Xe'],  // 129I–129Xe
 ];
 const periodicTable = document.querySelector('#elements .table');
@@ -47,8 +47,9 @@ const elementCells = new Map(
 const pairedSymbols = new Set(isotopePairs.flat());
 let pairHover = null;
 let pairFocus = null;
+let pairTouch = null;
 function renderPair() {
-  const active = pairHover || pairFocus;
+  const active = pairTouch || pairHover || pairFocus;
   const partners = new Set(isotopePairs.filter(pair => pair.includes(active)).flat());
   partners.delete(active);
   for (const symbol of pairedSymbols) {
@@ -104,17 +105,18 @@ if (nameButton && nameElements) {
   let scanTimer = null;
   let hideTimer = null;
   // タップ時だけ、遷移前に名前の仕掛けを見せる。
-  const touchPreviewDelay = 750;
+  const touchPreviewDelay = 750; // SOHeI と年代測定ペアで共通
   let touchSymbol = null;
   let touchPreviewTimer = null;
 
   function renderName() {
-    const visible = pinned || revealed || nameHover || !!cellFocus || logoHover || scanning || !!touchSymbol;
-    const active = touchSymbol || (scanning ? scanSymbol : logoSymbol || cellHover || cellFocus);
+    const nameTouch = sequence.includes(touchSymbol) ? touchSymbol : null;
+    const visible = pinned || revealed || nameHover || !!cellFocus || logoHover || scanning || !!nameTouch;
+    const active = nameTouch || (scanning ? scanSymbol : logoSymbol || cellHover || cellFocus);
     nameElements.hidden = !visible;
     nameButton.setAttribute('aria-expanded', String(visible));
     periodicTable.classList.toggle('is-scanning', scanning);
-    periodicTable.classList.toggle('is-touch-preview', !!touchSymbol);
+    periodicTable.classList.toggle('is-touch-preview', !!nameTouch);
     for (const symbol of sequence) {
       elementCells.get(symbol)?.classList.toggle('name-highlight', active === symbol);
     }
@@ -140,6 +142,8 @@ if (nameButton && nameElements) {
     clearTimeout(touchPreviewTimer);
     touchPreviewTimer = null;
     touchSymbol = null;
+    pairTouch = null;
+    renderPair();
   }
 
   function previewTouch(symbol, href) {
@@ -147,6 +151,8 @@ if (nameButton && nameElements) {
     clearTimeout(hideTimer);
     stopScan();
     touchSymbol = symbol;
+    pairTouch = pairedSymbols.has(symbol) ? symbol : null;
+    renderPair();
     renderName();
     touchPreviewTimer = setTimeout(() => {
       clearTouchPreview();
@@ -230,6 +236,23 @@ if (nameButton && nameElements) {
       renderName();
       scheduleHide();
     });
+    cell.addEventListener('focus', () => {
+      if (cell.matches(':focus-visible')) {
+        cellFocus = symbol;
+        reveal();
+      }
+    });
+    cell.addEventListener('blur', () => {
+      if (cellFocus === symbol) cellFocus = null;
+      renderName();
+      scheduleHide();
+    });
+  }
+
+  // タッチ操作は SOHeI と年代測定ペアで共通化。
+  for (const symbol of new Set([...sequence, ...pairedSymbols])) {
+    const cell = elementCells.get(symbol);
+    if (!cell) continue;
     // click が MouseEvent として届く環境でも、直前の実際の入力を参照する。
     let lastPointerType = '';
     cell.addEventListener('pointerdown', event => {
@@ -243,21 +266,10 @@ if (nameButton && nameElements) {
       if (!isTouch || event.defaultPrevented || event.metaKey || event.ctrlKey ||
           event.shiftKey || event.altKey) return;
       const href = cell.getAttribute('href');
-      // O/He はタップ1回で遅延遷移。S/I はロゴ表示のみ（リンクなし）。
+      // 研究リンクはタップ1回で遅延遷移。リンク未設定の元素は強調のみ。
       if (href && !href.startsWith('#')) return;
       event.preventDefault();
       previewTouch(symbol, href);
-    });
-    cell.addEventListener('focus', () => {
-      if (cell.matches(':focus-visible')) {
-        cellFocus = symbol;
-        reveal();
-      }
-    });
-    cell.addEventListener('blur', () => {
-      if (cellFocus === symbol) cellFocus = null;
-      renderName();
-      scheduleHide();
     });
   }
 
