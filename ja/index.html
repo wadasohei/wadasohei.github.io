@@ -39,12 +39,12 @@
   <script defer src="../site.js"></script>
   <style>
     /* Keep the activities and CV entries aligned with Teaching. */
-    #activities .meta, #awards-list .meta {line-height:1.55; margin-top:.15em}
-    #cv #awards-list li {grid-template-columns:13rem minmax(0,1fr);gap:1.2rem;line-height:1.65}
-    #cv #awards-list li+li {margin-top:1.15rem}
-    #activities .term, #awards-list .term {white-space:nowrap}
+    #activities .meta, #awards-list .meta, #cv .cv-entries .meta {line-height:1.55; margin-top:.15em}
+    #cv #awards-list li, #cv .cv-entries li {grid-template-columns:13rem minmax(0,1fr);gap:1.2rem;line-height:1.65}
+    #cv #awards-list li+li, #cv .cv-entries li+li {margin-top:1.15rem}
+    #activities .term, #awards-list .term, #cv .cv-entries .term {white-space:nowrap}
     @media(max-width:735px){
-      #cv #awards-list li {grid-template-columns:1fr;gap:.15rem}
+      #cv #awards-list li, #cv .cv-entries li {grid-template-columns:1fr;gap:.15rem}
     }
     @media(max-width:700px){
       .top .utilities {order:-1;margin-left:auto}
@@ -346,17 +346,52 @@
       <!-- PDF完成後に次の行のコメントを外してください。 -->
       <!-- <p><a href="../cv.pdf">CV (PDF)</a></p> -->
       <h3>職歴</h3>
-      <ul>
-        <li><span>2025年–現在</span><span>宇宙航空研究開発機構 宇宙科学研究所 宇宙航空プロジェクト研究員</span></li>
-        <li><span>2026年–現在</span><span>慶應義塾大学 理工学部 非常勤講師</span></li>
-        <li><span>2026年–現在</span><span>東京大学 先端科学技術研究センター 客員研究員</span></li>
-        <li><span>2021年–2024年</span><span>日本学術振興会 特別研究員 DC1</span></li>
+      <ul class="cv-entries">
+        <li>
+          <span class="term">2025年–現在</span>
+          <div>宇宙航空プロジェクト研究員
+            <div class="meta">宇宙航空研究開発機構 宇宙科学研究所</div>
+          </div>
+        </li>
+        <li>
+          <span class="term">2026年–現在</span>
+          <div>非常勤講師
+            <div class="meta">慶應義塾大学 理工学部</div>
+          </div>
+        </li>
+        <li>
+          <span class="term">2026年–現在</span>
+          <div>客員研究員
+            <div class="meta">東京大学 先端科学技術研究センター</div>
+          </div>
+        </li>
+        <li>
+          <span class="term">2021年–2024年</span>
+          <div>特別研究員 DC1
+            <div class="meta">日本学術振興会</div>
+          </div>
+        </li>
       </ul>
       <h3>学歴</h3>
-      <ul>
-        <li><span>2019年–2025年</span><span>北海道大学大学院 理学院 自然史科学専攻</span></li>
-        <li><span>2014年–2019年</span><span>北海道大学 理学部 地球惑星科学科</span></li>
-        <li><span>2017年</span><span>イルクーツク国立大学（交換留学）</span></li>
+      <ul class="cv-entries">
+        <li>
+          <span class="term">2019年–2025年</span>
+          <div>自然史科学専攻
+            <div class="meta">北海道大学大学院 理学院</div>
+          </div>
+        </li>
+        <li>
+          <span class="term">2014年–2019年</span>
+          <div>地球惑星科学科
+            <div class="meta">北海道大学 理学部</div>
+          </div>
+        </li>
+        <li>
+          <span class="term">2017年</span>
+          <div>交換留学
+            <div class="meta">イルクーツク国立大学</div>
+          </div>
+        </li>
       </ul>
 
       <h3 id="awards">受賞</h3>

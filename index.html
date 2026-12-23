@@ -40,13 +40,13 @@
   <style>
     #research > p.research-questions strong {font-weight:600}
     /* Keep the activities and CV entries aligned with Teaching. */
-    #activities .meta, #awards-list .meta {line-height:1.55; margin-top:.15em}
-    #cv #awards-list li {grid-template-columns:13rem minmax(0,1fr);gap:1.2rem;line-height:1.65}
-    #cv #awards-list li+li {margin-top:1.15rem}
-    #activities .term, #awards-list .term {white-space:nowrap}
+    #activities .meta, #awards-list .meta, #cv .cv-entries .meta {line-height:1.55; margin-top:.15em}
+    #cv #awards-list li, #cv .cv-entries li {grid-template-columns:13rem minmax(0,1fr);gap:1.2rem;line-height:1.65}
+    #cv #awards-list li+li, #cv .cv-entries li+li {margin-top:1.15rem}
+    #activities .term, #awards-list .term, #cv .cv-entries .term {white-space:nowrap}
     #activities h2:lang(ja) {font-size:1.4rem;font-weight:300}
     @media(max-width:735px){
-      #cv #awards-list li {grid-template-columns:1fr;gap:.15rem}
+      #cv #awards-list li, #cv .cv-entries li {grid-template-columns:1fr;gap:.15rem}
     }
     @media(max-width:700px){
       .top .utilities {order:-1;margin-left:auto}
@@ -254,7 +254,7 @@
         <div>
           <h4 lang="en"><a href="https://doi.org/10.1016/j.gca.2020.08.004">Wada et al. (2020)</a></h4>
           <p>CAIs are the oldest solids formed in the Solar System. They are thought to have formed approximately 4.567 billion years ago in high-temperature regions near the young Sun. As such, they provide a unique record of the earliest stages of the Solar System.</p>
-          <p>I used secondary ion mass spectrometry to measure the oxygen isotopic compositions of individual minerals in a CAI and Al–Mg chronometry to constrain its formation age. Assuming a homogeneous distribution of <sup>26</sup>Al in the CAI-forming region, my results suggest that <sup>16</sup>O-rich and <sup>16</sup>O-poor gaseous reservoirs may have coexisted in this region <span class="age">0.09 ± 0.02 Myr</span> after the birth of the Solar System.</p>
+          <p>I used secondary ion mass spectrometry to measure the oxygen isotopic compositions of individual minerals in a CAI and Al–Mg chronometry to constrain its formation age. Assuming a homogeneous distribution of <sup>26</sup>Al in the CAI-forming region, my results suggest that <sup>16</sup>O-rich and <sup>16</sup>O-poor gaseous reservoirs coexisted in this region <span class="age">0.09 ± 0.02 Myr</span> after the birth of the Solar System.</p>
           <a class="back" href="#elements">↑ Back to the periodic table</a>
         </div>
       </article>
@@ -265,7 +265,7 @@
         <div class="tile" lang="en"><span class="number">2</span><b>He</b><span class="fullname">helium</span></div>
         <div>
           <h4 lang="en">Wada et al. (<a href="https://doi.org/10.1111/maps.14346">2025</a>, <a href="https://doi.org/10.1111/maps.70161">2026</a>)</h4>
-          <p>Gas-rich meteorites contain abundant noble gases implanted by the solar wind. They are thought to originate from the regolith, a layer of loose material covering the surfaces of their parent bodies. I sought to determine whether the spatial distribution of these gases could reveal how the surfaces of their parent bodies evolved.</p>
+          <p>Gas-rich meteorites contain abundant noble gases implanted by the solar wind. They are thought to originate from the regolith, a layer of loose material covering the surfaces of their parent bodies. I sought to determine whether the spatial distribution of these gases could reveal how those surfaces evolved.</p>
           <p>I developed a helium isotope imaging technique based on time-of-flight secondary neutral mass spectrometry (TOF-SNMS). Using this technique, I visualized the spatial distribution of solar wind helium in the gas-rich carbonaceous chondrite Northwest Africa 801. I found that isolated grains containing solar wind helium form a distinct network within the fine-grained matrix. This distribution suggests that space-weathered particles were transported from the surface into the subsurface of the parent body.</p>
           <a class="back" href="#elements">↑ Back to the periodic table</a>
         </div>
@@ -349,17 +349,50 @@
       <!-- PDF完成後に次の行のコメントを外してください。 -->
       <!-- <p><a href="cv.pdf">CV (PDF)</a></p> -->
       <h3>Appointments</h3>
-      <ul>
-        <li><span>2025–present</span><span>JAXA Aerospace Project Research Associate, Institute of Space and Astronautical Science, Japan Aerospace Exploration Agency</span></li>
-        <li><span>2026–present</span><span>Part-time Lecturer, Faculty of Science and Technology, Keio University</span></li>
-        <li><span>2026–present</span><span>Visiting Researcher, Research Center for Advanced Science and Technology, The University of Tokyo</span></li>
-        <li><span>2021–2024</span><span>JSPS Research Fellow (DC1)</span></li>
+      <ul class="cv-entries">
+        <li>
+          <span class="term">2025–present</span>
+          <div>JAXA Aerospace Project Research Associate
+            <div class="meta">Institute of Space and Astronautical Science, Japan Aerospace Exploration Agency</div>
+          </div>
+        </li>
+        <li>
+          <span class="term">2026–present</span>
+          <div>Part-time Lecturer
+            <div class="meta">Faculty of Science and Technology, Keio University</div>
+          </div>
+        </li>
+        <li>
+          <span class="term">2026–present</span>
+          <div>Visiting Researcher
+            <div class="meta">Research Center for Advanced Science and Technology, The University of Tokyo</div>
+          </div>
+        </li>
+        <li>
+          <span class="term">2021–2024</span>
+          <div>JSPS Research Fellow (DC1)</div>
+        </li>
       </ul>
       <h3>Education</h3>
-      <ul>
-        <li><span>2019–2025</span><span>Department of Natural History Sciences, Graduate School of Science, Hokkaido University</span></li>
-        <li><span>2014–2019</span><span>Department of Earth and Planetary Sciences, School of Science, Hokkaido University</span></li>
-        <li><span>2017</span><span>Exchange student, Irkutsk State University</span></li>
+      <ul class="cv-entries">
+        <li>
+          <span class="term">2019–2025</span>
+          <div>Department of Natural History Sciences
+            <div class="meta">Graduate School of Science, Hokkaido University</div>
+          </div>
+        </li>
+        <li>
+          <span class="term">2014–2019</span>
+          <div>Department of Earth and Planetary Sciences
+            <div class="meta">School of Science, Hokkaido University</div>
+          </div>
+        </li>
+        <li>
+          <span class="term">2017</span>
+          <div>Exchange student
+            <div class="meta">Irkutsk State University</div>
+          </div>
+        </li>
       </ul>
 
       <h3 id="awards">Awards</h3>
