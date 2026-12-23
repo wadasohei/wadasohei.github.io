@@ -15,6 +15,22 @@ toggle.addEventListener('click', () => {
   try { localStorage.setItem('wada-theme', root.dataset.theme); } catch {}
 });
 
+// スクロール時に固定ヘッダーの高さを考慮する（スマートフォンで折り返す場合も対応）。
+const stickyHeader = document.querySelector('header.top');
+if (stickyHeader) {
+  function updateHeaderOffset() {
+    root.style.setProperty('--sticky-header-height', Math.ceil(stickyHeader.getBoundingClientRect().height) + 'px');
+  }
+  updateHeaderOffset();
+  if (typeof ResizeObserver === 'function') {
+    const headerObserver = new ResizeObserver(updateHeaderOffset);
+    headerObserver.observe(stickyHeader);
+  } else {
+    window.addEventListener('resize', updateHeaderOffset);
+    document.fonts?.ready.then(updateHeaderOffset);
+  }
+}
+
 // 周期表の相互ハイライト。元素ペアはこの配列で管理する。
 // 研究が進んだら、該当する行のコメントを外すだけで連動を追加できる。
 const isotopePairs = [
