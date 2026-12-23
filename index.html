@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sohei WADA | Cosmochemistry</title>
+  <meta name="description" content="Personal website of Sohei Wada. Cosmochemistry, isotopes, meteorites, the Solar System, comets, mass spectrometry and synchrotron radiation.">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="ja" href="ja/index.html">
+  <script>
+    try {
+      if (localStorage.getItem("wada-theme") === "light") document.documentElement.dataset.theme = "light";
+    } catch {}
+  </script>
+  <script>
+    (function(d) {
+      var config = {
+        kitId: 'xww4abr',
+        scriptTimeout: 3000,
+        async: true
+      },
+      h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;
+      h.className+=" wf-loading";
+      tk.src='https://use.typekit.net/'+config.kitId+'.js';
+      tk.async=true;
+      tk.onload=tk.onreadystatechange=function(){
+        a=this.readyState;
+        if(f||a&&a!="complete"&&a!="loaded")return;
+        f=true;
+        clearTimeout(t);
+        try{Typekit.load(config)}catch(e){}
+      };
+      s.parentNode.insertBefore(tk,s);
+    })(document);
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="publications.js"></script>
+  <script defer src="talks.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <header class="top">
+    <nav lang="en" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#talks">Talks</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#cv">CV</a>
+    </nav>
+    <div class="utilities">
+      <a id="language" href="ja/index.html" lang="ja" hreflang="ja">日本語</a>
+      <span aria-hidden="true">/</span>
+      <button id="theme-toggle" type="button">Light</button>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="name">
+        <h1><button type="button" id="sohei" aria-label="Show the element symbols in Sohei" aria-controls="name-elements" aria-expanded="false">Sohei</button> WADA</h1>
+        <p class="japanese-name" lang="ja">和田 壮平</p>
+      </div>
+      <img class="portrait" src="images/profile.webp" alt="Portrait of Sohei Wada" width="699" height="655">
+      <p class="tagline">I am a project research associate at the Institute of Space and Astronautical Science (ISAS/JAXA). I study how the Solar System formed and evolved by analyzing the chemical and isotopic composition of each meteorite and returned sample. I also develop and apply new analytical methods.
+        <span class="email" lang="en">Email: wada.sohei[at]jaxa.jp</span>
+      </p>
+      <div class="links" aria-label="Profile links">
+        <a href="https://researchmap.jp/soheiwada">researchmap</a>
+        <a href="https://orcid.org/0000-0001-6723-0378">ORCID</a>
+        <a href="https://www-cv01.ufinity.jp/isas/cvclients/researchers/soheiwada?lang=en">ISAS profile</a>
+        <a href="#cv">CV</a>
+      </div>
+    </div>
+
+    <figure id="elements" aria-label="Periodic table of research topics">
+      <div class="table">
+        <div id="name-elements" hidden role="img" aria-label="S, O, He, I spell Sohei">
+          <span>S</span><span>O</span><span>He</span><span>I</span>
+        </div>
+        <span class="element" style="grid-area:1/1">H</span>
+        <a class="element primary" style="grid-area:1/18" href="#helium" aria-label="He · Helium research">He</a>
+        <span class="element" style="grid-area:2/1">Li</span>
+        <span class="element" style="grid-area:2/2">Be</span>
+        <span class="element" style="grid-area:2/13">B</span>
+        <span class="element" style="grid-area:2/14">C</span>
+        <span class="element" style="grid-area:2/15">N</span>
+        <a class="element primary" style="grid-area:2/16" href="#oxygen" aria-label="O · Oxygen research">O</a>
+        <span class="element" style="grid-area:2/17">F</span>
+        <span class="element" style="grid-area:2/18">Ne</span>
+        <span class="element" style="grid-area:3/1">Na</span>
+        <a class="element secondary" style="grid-area:3/2" href="#oxygen" aria-label="Mg · Magnesium and the age of CAIs">Mg</a>
+        <a class="element secondary" style="grid-area:3/13" href="#oxygen" aria-label="Al · Aluminum and the age of CAIs">Al</a>
+        <span class="element" style="grid-area:3/14">Si</span>
+        <span class="element" style="grid-area:3/15">P</span>
+        <button class="element primary" style="grid-area:3/16" type="button" tabindex="-1" aria-label="S · sulfur">S</button>
+        <span class="element" style="grid-area:3/17">Cl</span>
+        <span class="element" style="grid-area:3/18">Ar</span>
+        <span class="element" style="grid-area:4/1">K</span>
+        <span class="element" style="grid-area:4/2">Ca</span>
+        <span class="element" style="grid-area:4/3">Sc</span>
+        <button class="element secondary" style="grid-area:4/4" type="button" aria-haspopup="dialog" aria-controls="ti-preview" aria-label="Ti · titanium · Coming soon">Ti</button>
+        <span class="element" style="grid-area:4/5">V</span>
+        <span class="element" style="grid-area:4/6">Cr</span>
+        <span class="element" style="grid-area:4/7">Mn</span>
+        <span class="element" style="grid-area:4/8">Fe</span>
+        <span class="element" style="grid-area:4/9">Co</span>
+        <span class="element" style="grid-area:4/10">Ni</span>
+        <span class="element" style="grid-area:4/11">Cu</span>
+        <span class="element" style="grid-area:4/12">Zn</span>
+        <span class="element" style="grid-area:4/13">Ga</span>
+        <span class="element" style="grid-area:4/14">Ge</span>
+        <span class="element" style="grid-area:4/15">As</span>
+        <span class="element" style="grid-area:4/16">Se</span>
+        <span class="element" style="grid-area:4/17">Br</span>
+        <span class="element" style="grid-area:4/18">Kr</span>
+        <span class="element" style="grid-area:5/1">Rb</span>
+        <span class="element" style="grid-area:5/2">Sr</span>
+        <span class="element" style="grid-area:5/3">Y</span>
+        <span class="element" style="grid-area:5/4">Zr</span>
+        <span class="element" style="grid-area:5/5">Nb</span>
+        <span class="element" style="grid-area:5/6">Mo</span>
+        <span class="element" style="grid-area:5/7">Tc</span>
+        <span class="element" style="grid-area:5/8">Ru</span>
+        <span class="element" style="grid-area:5/9">Rh</span>
+        <span class="element" style="grid-area:5/10">Pd</span>
+        <span class="element" style="grid-area:5/11">Ag</span>
+        <span class="element" style="grid-area:5/12">Cd</span>
+        <span class="element" style="grid-area:5/13">In</span>
+        <span class="element" style="grid-area:5/14">Sn</span>
+        <span class="element" style="grid-area:5/15">Sb</span>
+        <span class="element" style="grid-area:5/16">Te</span>
+        <button class="element primary" style="grid-area:5/17" type="button" tabindex="-1" aria-label="I · iodine">I</button>
+        <button class="element secondary" style="grid-area:5/18" type="button" tabindex="-1" aria-label="Xe · xenon">Xe</button>
+        <span class="element" style="grid-area:6/1">Cs</span>
+        <span class="element" style="grid-area:6/2">Ba</span>
+        <span class="element" style="grid-area:6/3" aria-hidden="true">*</span>
+        <span class="element" style="grid-area:6/4">Hf</span>
+        <span class="element" style="grid-area:6/5">Ta</span>
+        <span class="element" style="grid-area:6/6">W</span>
+        <span class="element" style="grid-area:6/7">Re</span>
+        <span class="element" style="grid-area:6/8">Os</span>
+        <span class="element" style="grid-area:6/9">Ir</span>
+        <span class="element" style="grid-area:6/10">Pt</span>
+        <span class="element" style="grid-area:6/11">Au</span>
+        <span class="element" style="grid-area:6/12">Hg</span>
+        <span class="element" style="grid-area:6/13">Tl</span>
+        <span class="element" style="grid-area:6/14">Pb</span>
+        <span class="element" style="grid-area:6/15">Bi</span>
+        <span class="element" style="grid-area:6/16">Po</span>
+        <span class="element" style="grid-area:6/17">At</span>
+        <span class="element" style="grid-area:6/18">Rn</span>
+        <span class="element" style="grid-area:7/1">Fr</span>
+        <span class="element" style="grid-area:7/2">Ra</span>
+        <span class="element" style="grid-area:7/3" aria-hidden="true">**</span>
+        <span class="element" style="grid-area:7/4">Rf</span>
+        <span class="element" style="grid-area:7/5">Db</span>
+        <span class="element" style="grid-area:7/6">Sg</span>
+        <span class="element" style="grid-area:7/7">Bh</span>
+        <span class="element" style="grid-area:7/8">Hs</span>
+        <span class="element" style="grid-area:7/9">Mt</span>
+        <span class="element" style="grid-area:7/10">Ds</span>
+        <span class="element" style="grid-area:7/11">Rg</span>
+        <span class="element" style="grid-area:7/12">Cn</span>
+        <span class="element" style="grid-area:7/13">Nh</span>
+        <span class="element" style="grid-area:7/14">Fl</span>
+        <span class="element" style="grid-area:7/15">Mc</span>
+        <span class="element" style="grid-area:7/16">Lv</span>
+        <span class="element" style="grid-area:7/17">Ts</span>
+        <span class="element" style="grid-area:7/18">Og</span>
+        <span class="element" style="grid-area:9/3">La</span>
+        <span class="element" style="grid-area:9/4">Ce</span>
+        <span class="element" style="grid-area:9/5">Pr</span>
+        <span class="element" style="grid-area:9/6">Nd</span>
+        <span class="element" style="grid-area:9/7">Pm</span>
+        <span class="element" style="grid-area:9/8">Sm</span>
+        <span class="element" style="grid-area:9/9">Eu</span>
+        <span class="element" style="grid-area:9/10">Gd</span>
+        <span class="element" style="grid-area:9/11">Tb</span>
+        <span class="element" style="grid-area:9/12">Dy</span>
+        <span class="element" style="grid-area:9/13">Ho</span>
+        <span class="element" style="grid-area:9/14">Er</span>
+        <span class="element" style="grid-area:9/15">Tm</span>
+        <span class="element" style="grid-area:9/16">Yb</span>
+        <span class="element" style="grid-area:9/17">Lu</span>
+        <span class="element" style="grid-area:10/3">Ac</span>
+        <span class="element" style="grid-area:10/4">Th</span>
+        <span class="element" style="grid-area:10/5">Pa</span>
+        <span class="element" style="grid-area:10/6">U</span>
+        <span class="element" style="grid-area:10/7">Np</span>
+        <span class="element" style="grid-area:10/8">Pu</span>
+        <span class="element" style="grid-area:10/9">Am</span>
+        <span class="element" style="grid-area:10/10">Cm</span>
+        <span class="element" style="grid-area:10/11">Bk</span>
+        <span class="element" style="grid-area:10/12">Cf</span>
+        <span class="element" style="grid-area:10/13">Es</span>
+        <span class="element" style="grid-area:10/14">Fm</span>
+        <span class="element" style="grid-area:10/15">Md</span>
+        <span class="element" style="grid-area:10/16">No</span>
+        <span class="element" style="grid-area:10/17">Lr</span>
+      </div>
+      <figcaption lang="en">Explore my research through the elements.</figcaption>
+    </figure>
+    <dialog id="ti-preview" aria-labelledby="soon">
+      <div class="tile" lang="en"><span class="number">22</span><b>Ti</b><span class="fullname">titanium</span></div>
+      <p id="soon" lang="en">Coming soon</p>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+
+    <section id="about">
+      <h2 lang="en">About</h2>
+      <dl class="profile-list">
+        <dt>Affiliation</dt><dd><a href="https://curation.isas.jaxa.jp/en/about/">Astromaterials Science Research Group</a><br>Institute of Space and Astronautical Science, Japan Aerospace Exploration Agency</dd>
+        <dt>Position</dt><dd>JAXA Aerospace Project Research Associate</dd>
+        <dt>Degree</dt><dd>PhD, Hokkaido University, June 2025</dd>
+        <dt>Research fields</dt><dd>Cosmochemistry, isotope geochemistry</dd>
+        <dt>Keywords</dt><dd>Meteorites; Solar System; comets; electron microscopy; mass spectrometry; synchrotron radiation; soft X-rays</dd>
+      </dl>
+    </section>
+
+    <section id="research">
+      <h2 lang="en">Research</h2>
+      <p class="research-questions">When and how did planetary materials <strong>form</strong>? How were they <strong>transported</strong> through the solar protoplanetary disk? How did they <strong>evolve</strong> to give rise to the chemical diversity of the Solar System?</p>
+      <p>I investigate these questions by combining electron microscopy of meteorites and returned samples with <em>in situ</em> isotope analysis and X-ray spectroscopy.</p>
+
+      <h3>Evolution of planetary materials in the early Solar System</h3>
+      <p>I study calcium–aluminum-rich inclusions (CAIs) in carbonaceous chondrites to understand the processes and conditions under which solids formed in the protoplanetary disk. I also investigate the alteration and chemical evolution of materials within planetesimals after accretion.</p>
+
+      <article id="oxygen" tabindex="-1">
+        <div class="tile-group">
+          <div class="tile" lang="en"><span class="number">8</span><b>O</b><span class="fullname">oxygen</span></div>
+          <div class="tile" lang="en"><span class="number">13</span><b>Al</b><span class="fullname">aluminum</span></div>
+          <div class="tile" lang="en"><span class="number">12</span><b>Mg</b><span class="fullname">magnesium</span></div>
+        </div>
+        <div>
+          <h4 lang="en"><a href="https://doi.org/10.1016/j.gca.2020.08.004">Wada et al. (2020)</a></h4>
+          <p>CAIs are the oldest solids formed in the Solar System. They are thought to have formed approximately 4.567 billion years ago in high-temperature regions near the young Sun. As such, they provide a unique record of the earliest stages of the Solar System.</p>
+          <p>I used secondary ion mass spectrometry to measure the oxygen isotopic compositions of individual minerals in a CAI and Al–Mg chronometry to constrain its formation age. Assuming a homogeneous distribution of <sup>26</sup>Al in the CAI-forming region, my results suggest that <sup>16</sup>O-rich and <sup>16</sup>O-poor gaseous reservoirs may have coexisted in this region <span class="age">0.09 ± 0.02 Myr</span> after the birth of the Solar System.</p>
+          <a class="back" href="#elements">↑ Back to the periodic table</a>
+        </div>
+      </article>
+
+      <h3>Space weathering and regolith evolution on small bodies</h3>
+      <p>I use noble gas isotope imaging to investigate the history of solar wind irradiation and regolith evolution recorded in the constituent minerals of carbonaceous chondrites.</p>
+      <article id="helium" tabindex="-1">
+        <div class="tile" lang="en"><span class="number">2</span><b>He</b><span class="fullname">helium</span></div>
+        <div>
+          <h4 lang="en">Wada et al. (<a href="https://doi.org/10.1111/maps.14346">2025</a>, <a href="https://doi.org/10.1111/maps.70161">2026</a>)</h4>
+          <p>Gas-rich meteorites contain abundant noble gases implanted by the solar wind. They are thought to originate from the regolith, a layer of loose material covering the surfaces of their parent bodies. I sought to determine whether the spatial distribution of these gases could reveal how the surfaces of their parent bodies evolved.</p>
+          <p>I developed a helium isotope imaging technique based on time-of-flight secondary neutral mass spectrometry (TOF-SNMS). Using this technique, I visualized the spatial distribution of solar wind helium in the gas-rich carbonaceous chondrite Northwest Africa 801. I found that particles containing solar wind helium form a distinct network within the meteorite’s matrix. This distribution suggests that space-weathered particles were transported from the surface into the subsurface of the parent body.</p>
+          <a class="back" href="#elements">↑ Back to the periodic table</a>
+        </div>
+      </article>
+      <div class="methods" id="methods">
+        <h3>Analytical methods</h3>
+        <h4>Petrography and mineralogy</h4>
+        <ul>
+          <li>Scanning electron microscopes (JEOL JSM-7000F, JCM-7000; Hitachi SU6600)</li>
+          <li>Electron probe microanalyzer (JEOL JXA-iHP200F)</li>
+          <li>Soft X-ray emission spectrometer (JEOL JS2000)</li>
+        </ul>
+        <h4>Isotope analysis</h4>
+        <ul>
+          <li>Secondary ion mass spectrometers (CAMECA IMS1270E7, IMS1280HR)</li>
+          <li>Time-of-flight secondary neutral mass spectrometer (JEOL LIMAS)</li>
+        </ul>
+        <h4>X-ray absorption spectroscopy</h4>
+        <ul><li>NanoTerasu BL13U VXAS, μXMCD</li></ul>
+      </div>
+    </section>
+
+    <section id="publications">
+      <h2 lang="en">Publications</h2>
+      <details id="first" open>
+        <summary>First-author papers <small></small></summary>
+        <ol class="pub-list" lang="en"></ol>
+      </details>
+      <details id="coauthor" open>
+        <summary>Co-authored papers <small></small></summary>
+        <ol class="pub-list" lang="en"></ol>
+      </details>
+      <details id="hayabusa2" open>
+        <summary>Hayabusa2 Initial Analysis (Chemical Analysis) <small></small></summary>
+        <div class="latest" lang="en">Latest</div>
+        <ol class="pub-list" lang="en"></ol>
+        <details id="earlier-papers">
+          <summary lang="en">See also <small></small></summary>
+          <ol class="pub-list" lang="en" start="2"></ol>
+        </details>
+      </details>
+      <p class="note">See <a href="https://researchmap.jp/soheiwada/published_papers">researchmap</a> for the full publication record.</p>
+    </section>
+    <section id="talks">
+      <details id="presentations">
+        <summary><span lang="en">Talks &amp; Presentations</span> <small></small></summary>
+        <ol class="pub-list"></ol>
+        <p class="note"><a href="https://researchmap.jp/soheiwada/presentations">View presentations on researchmap</a></p>
+      </details>
+    </section>
+    <section id="teaching">
+      <h2 lang="en">Teaching</h2>
+      <ul class="courses">
+        <li><span class="term">2026–present</span><div><span class="course">Introduction to Earth Science I</span><span class="role"> (Part-time Lecturer)</span><div class="meta">Faculty of Science and Technology, Keio University</div></div></li>
+        <li><span class="term">Oct 2021 – Feb 2022</span><div><span class="course">Laboratory in Earth and Planetary Sciences III</span><span class="role"> (TA, laboratory instruction)</span><div class="meta">Department of Earth and Planetary Sciences, Faculty of Science, Hokkaido University</div></div></li>
+        <li><span class="term">Apr 2021 – Sep 2021</span><div><span class="course">Earth and Planetary Science Seminar</span><span class="role"> (TF, classroom support)</span><div class="meta">Department of Earth and Planetary Sciences, Faculty of Science, Hokkaido University</div></div></li>
+        <li><span class="term">Apr 2020 – Sep 2020</span><div><span class="course">Practical Training in Earth and Planetary Materials Science</span><span class="role"> (TA, practical instruction)</span><div class="meta">Department of Earth and Planetary Sciences, Faculty of Science, Hokkaido University</div></div></li>
+        <li><span class="term">Oct 2019 – Feb 2020</span><div><span class="course">Introduction to Earth and Planetary Sciences II</span><span class="role"> (TA, classroom support)</span><div class="meta">Hokkaido University</div></div></li>
+      </ul>
+    </section>
+    <section id="cv">
+      <h2 lang="en">CV</h2>
+      <!-- PDF完成後に次の行のコメントを外してください。 -->
+      <!-- <p><a href="cv.pdf">CV (PDF)</a></p> -->
+      <h3>Appointments</h3>
+      <ul>
+        <li><span>2025–present</span><span>JAXA Aerospace Project Research Associate, Institute of Space and Astronautical Science, Japan Aerospace Exploration Agency</span></li>
+        <li><span>2026–present</span><span>Part-time Lecturer, Faculty of Science and Technology, Keio University</span></li>
+        <li><span>2026–present</span><span>Visiting Researcher, Research Center for Advanced Science and Technology, The University of Tokyo</span></li>
+        <li><span>2021–2024</span><span>JSPS Research Fellow (DC1)</span></li>
+      </ul>
+      <h3>Education</h3>
+      <ul>
+        <li><span>2019–2025</span><span>Department of Natural History Sciences, Graduate School of Science, Hokkaido University</span></li>
+        <li><span>2014–2019</span><span>Department of Earth and Planetary Sciences, School of Science, Hokkaido University</span></li>
+        <li><span>2017</span><span>Exchange student, Irkutsk State University</span></li>
+      </ul>
+
+      <h3>Memberships</h3>
+      <ul class="memberships">
+          <li>The Meteoritical Society</li>
+          <li>Japan Geoscience Union</li>
+          <li>The Geochemical Society of Japan</li>
+          <li>The Japan Society of Vacuum and Surface Science</li>
+        </ul>
+    </section>
+  </main>
+  <footer><span>© Sohei Wada</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

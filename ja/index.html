@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>和田 壮平 | 宇宙化学</title>
+  <meta name="description" content="和田壮平の個人ウェブサイト。キーワード：宇宙化学、同位体、隕石、太陽系、彗星、質量分析、放射光">
+  <link rel="alternate" hreflang="en" href="../index.html">
+  <link rel="alternate" hreflang="ja" href="index.html">
+  <script>
+    try {
+      if (localStorage.getItem("wada-theme") === "light") document.documentElement.dataset.theme = "light";
+    } catch {}
+  </script>
+  <script>
+    (function(d) {
+      var config = {
+        kitId: 'xww4abr',
+        scriptTimeout: 3000,
+        async: true
+      },
+      h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;
+      h.className+=" wf-loading";
+      tk.src='https://use.typekit.net/'+config.kitId+'.js';
+      tk.async=true;
+      tk.onload=tk.onreadystatechange=function(){
+        a=this.readyState;
+        if(f||a&&a!="complete"&&a!="loaded")return;
+        f=true;
+        clearTimeout(t);
+        try{Typekit.load(config)}catch(e){}
+      };
+      s.parentNode.insertBefore(tk,s);
+    })(document);
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../publications.js"></script>
+  <script defer src="../talks.js"></script>
+  <script defer src="../site.js"></script>
+</head>
+<body id="top">
+  <header class="top">
+    <nav lang="en" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#talks">Talks</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#cv">CV</a>
+    </nav>
+    <div class="utilities">
+      <a id="language" href="../index.html" lang="en" hreflang="en">English</a>
+      <span aria-hidden="true">/</span>
+      <button id="theme-toggle" type="button">Light</button>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="name">
+        <h1>和田 壮平</h1>
+        <p class="japanese-name" lang="en"><button type="button" id="sohei" aria-label="Sohei を構成する元素記号を表示" aria-controls="name-elements" aria-expanded="false">Sohei</button> WADA</p>
+      </div>
+      <img class="portrait" src="../images/profile.webp" alt="和田壮平の顔写真" width="699" height="655">
+      <p class="tagline">宇宙航空研究開発機構 宇宙科学研究所の宇宙航空プロジェクト研究員です。隕石や探査機回収試料の化学・同位体分析により、太陽系物質の形成と進化を研究しています。また、新しい分析法の開発・実装にも興味があります。
+        <span class="email" lang="en">Email: wada.sohei[at]jaxa.jp</span>
+      </p>
+      <div class="links" aria-label="プロフィールリンク">
+        <a href="https://researchmap.jp/soheiwada">researchmap</a>
+        <a href="https://orcid.org/0000-0001-6723-0378">ORCID</a>
+        <a href="https://www-cv01.ufinity.jp/isas/cvclients/researchers/soheiwada?lang=ja">ISAS profile</a>
+        <a href="#cv">CV</a>
+      </div>
+    </div>
+
+    <figure id="elements" aria-label="周期表から研究を探す">
+      <div class="table">
+        <div id="name-elements" hidden role="img" aria-label="S・O・He・I で Sohei">
+          <span>S</span><span>O</span><span>He</span><span>I</span>
+        </div>
+        <span class="element" style="grid-area:1/1">H</span>
+        <a class="element primary" style="grid-area:1/18" href="#helium" aria-label="He · ヘリウムの研究紹介">He</a>
+        <span class="element" style="grid-area:2/1">Li</span>
+        <span class="element" style="grid-area:2/2">Be</span>
+        <span class="element" style="grid-area:2/13">B</span>
+        <span class="element" style="grid-area:2/14">C</span>
+        <span class="element" style="grid-area:2/15">N</span>
+        <a class="element primary" style="grid-area:2/16" href="#oxygen" aria-label="O · 酸素の研究紹介">O</a>
+        <span class="element" style="grid-area:2/17">F</span>
+        <span class="element" style="grid-area:2/18">Ne</span>
+        <span class="element" style="grid-area:3/1">Na</span>
+        <a class="element secondary" style="grid-area:3/2" href="#oxygen" aria-label="Mg · マグネシウムとCAIの形成年代">Mg</a>
+        <a class="element secondary" style="grid-area:3/13" href="#oxygen" aria-label="Al · アルミニウムとCAIの形成年代">Al</a>
+        <span class="element" style="grid-area:3/14">Si</span>
+        <span class="element" style="grid-area:3/15">P</span>
+        <button class="element primary" style="grid-area:3/16" type="button" tabindex="-1" aria-label="S · 硫黄">S</button>
+        <span class="element" style="grid-area:3/17">Cl</span>
+        <span class="element" style="grid-area:3/18">Ar</span>
+        <span class="element" style="grid-area:4/1">K</span>
+        <span class="element" style="grid-area:4/2">Ca</span>
+        <span class="element" style="grid-area:4/3">Sc</span>
+        <button class="element secondary" style="grid-area:4/4" type="button" aria-haspopup="dialog" aria-controls="ti-preview" aria-label="Ti · チタン（準備中）">Ti</button>
+        <span class="element" style="grid-area:4/5">V</span>
+        <span class="element" style="grid-area:4/6">Cr</span>
+        <span class="element" style="grid-area:4/7">Mn</span>
+        <span class="element" style="grid-area:4/8">Fe</span>
+        <span class="element" style="grid-area:4/9">Co</span>
+        <span class="element" style="grid-area:4/10">Ni</span>
+        <span class="element" style="grid-area:4/11">Cu</span>
+        <span class="element" style="grid-area:4/12">Zn</span>
+        <span class="element" style="grid-area:4/13">Ga</span>
+        <span class="element" style="grid-area:4/14">Ge</span>
+        <span class="element" style="grid-area:4/15">As</span>
+        <span class="element" style="grid-area:4/16">Se</span>
+        <span class="element" style="grid-area:4/17">Br</span>
+        <span class="element" style="grid-area:4/18">Kr</span>
+        <span class="element" style="grid-area:5/1">Rb</span>
+        <span class="element" style="grid-area:5/2">Sr</span>
+        <span class="element" style="grid-area:5/3">Y</span>
+        <span class="element" style="grid-area:5/4">Zr</span>
+        <span class="element" style="grid-area:5/5">Nb</span>
+        <span class="element" style="grid-area:5/6">Mo</span>
+        <span class="element" style="grid-area:5/7">Tc</span>
+        <span class="element" style="grid-area:5/8">Ru</span>
+        <span class="element" style="grid-area:5/9">Rh</span>
+        <span class="element" style="grid-area:5/10">Pd</span>
+        <span class="element" style="grid-area:5/11">Ag</span>
+        <span class="element" style="grid-area:5/12">Cd</span>
+        <span class="element" style="grid-area:5/13">In</span>
+        <span class="element" style="grid-area:5/14">Sn</span>
+        <span class="element" style="grid-area:5/15">Sb</span>
+        <span class="element" style="grid-area:5/16">Te</span>
+        <button class="element primary" style="grid-area:5/17" type="button" tabindex="-1" aria-label="I · ヨウ素">I</button>
+        <button class="element secondary" style="grid-area:5/18" type="button" tabindex="-1" aria-label="Xe · キセノン">Xe</button>
+        <span class="element" style="grid-area:6/1">Cs</span>
+        <span class="element" style="grid-area:6/2">Ba</span>
+        <span class="element" style="grid-area:6/3" aria-hidden="true">*</span>
+        <span class="element" style="grid-area:6/4">Hf</span>
+        <span class="element" style="grid-area:6/5">Ta</span>
+        <span class="element" style="grid-area:6/6">W</span>
+        <span class="element" style="grid-area:6/7">Re</span>
+        <span class="element" style="grid-area:6/8">Os</span>
+        <span class="element" style="grid-area:6/9">Ir</span>
+        <span class="element" style="grid-area:6/10">Pt</span>
+        <span class="element" style="grid-area:6/11">Au</span>
+        <span class="element" style="grid-area:6/12">Hg</span>
+        <span class="element" style="grid-area:6/13">Tl</span>
+        <span class="element" style="grid-area:6/14">Pb</span>
+        <span class="element" style="grid-area:6/15">Bi</span>
+        <span class="element" style="grid-area:6/16">Po</span>
+        <span class="element" style="grid-area:6/17">At</span>
+        <span class="element" style="grid-area:6/18">Rn</span>
+        <span class="element" style="grid-area:7/1">Fr</span>
+        <span class="element" style="grid-area:7/2">Ra</span>
+        <span class="element" style="grid-area:7/3" aria-hidden="true">**</span>
+        <span class="element" style="grid-area:7/4">Rf</span>
+        <span class="element" style="grid-area:7/5">Db</span>
+        <span class="element" style="grid-area:7/6">Sg</span>
+        <span class="element" style="grid-area:7/7">Bh</span>
+        <span class="element" style="grid-area:7/8">Hs</span>
+        <span class="element" style="grid-area:7/9">Mt</span>
+        <span class="element" style="grid-area:7/10">Ds</span>
+        <span class="element" style="grid-area:7/11">Rg</span>
+        <span class="element" style="grid-area:7/12">Cn</span>
+        <span class="element" style="grid-area:7/13">Nh</span>
+        <span class="element" style="grid-area:7/14">Fl</span>
+        <span class="element" style="grid-area:7/15">Mc</span>
+        <span class="element" style="grid-area:7/16">Lv</span>
+        <span class="element" style="grid-area:7/17">Ts</span>
+        <span class="element" style="grid-area:7/18">Og</span>
+        <span class="element" style="grid-area:9/3">La</span>
+        <span class="element" style="grid-area:9/4">Ce</span>
+        <span class="element" style="grid-area:9/5">Pr</span>
+        <span class="element" style="grid-area:9/6">Nd</span>
+        <span class="element" style="grid-area:9/7">Pm</span>
+        <span class="element" style="grid-area:9/8">Sm</span>
+        <span class="element" style="grid-area:9/9">Eu</span>
+        <span class="element" style="grid-area:9/10">Gd</span>
+        <span class="element" style="grid-area:9/11">Tb</span>
+        <span class="element" style="grid-area:9/12">Dy</span>
+        <span class="element" style="grid-area:9/13">Ho</span>
+        <span class="element" style="grid-area:9/14">Er</span>
+        <span class="element" style="grid-area:9/15">Tm</span>
+        <span class="element" style="grid-area:9/16">Yb</span>
+        <span class="element" style="grid-area:9/17">Lu</span>
+        <span class="element" style="grid-area:10/3">Ac</span>
+        <span class="element" style="grid-area:10/4">Th</span>
+        <span class="element" style="grid-area:10/5">Pa</span>
+        <span class="element" style="grid-area:10/6">U</span>
+        <span class="element" style="grid-area:10/7">Np</span>
+        <span class="element" style="grid-area:10/8">Pu</span>
+        <span class="element" style="grid-area:10/9">Am</span>
+        <span class="element" style="grid-area:10/10">Cm</span>
+        <span class="element" style="grid-area:10/11">Bk</span>
+        <span class="element" style="grid-area:10/12">Cf</span>
+        <span class="element" style="grid-area:10/13">Es</span>
+        <span class="element" style="grid-area:10/14">Fm</span>
+        <span class="element" style="grid-area:10/15">Md</span>
+        <span class="element" style="grid-area:10/16">No</span>
+        <span class="element" style="grid-area:10/17">Lr</span>
+      </div>
+      <figcaption lang="en">Explore my research through the elements.</figcaption>
+    </figure>
+    <dialog id="ti-preview" aria-labelledby="soon">
+      <div class="tile" lang="en"><span class="number">22</span><b>Ti</b><span class="fullname">titanium</span></div>
+      <p id="soon" lang="en">Coming soon</p>
+      <form method="dialog"><button>閉じる</button></form>
+    </dialog>
+
+    <section id="about">
+      <h2 lang="en">About</h2>
+      <dl class="profile-list">
+        <dt>所属</dt><dd>宇宙航空研究開発機構 宇宙科学研究所<br><a href="https://curation.isas.jaxa.jp/about/">地球外物質研究グループ</a></dd>
+        <dt>職名</dt><dd>宇宙航空プロジェクト研究員</dd>
+        <dt>学位</dt><dd>博士（理学）、北海道大学、2025年6月</dd>
+        <dt>研究分野</dt><dd>宇宙化学、同位体地球化学</dd>
+        <dt>キーワード</dt><dd>隕石、太陽系、彗星、電子顕微鏡、質量分析、放射光、軟X線</dd>
+      </dl>
+    </section>
+
+    <section id="research">
+      <h2 lang="en">Research</h2>
+      <p>太陽系物質がいつ・どのように<strong>形成</strong>され、原始太陽系円盤内でどのように<strong>輸送</strong>され、多種多様な天体へと化学的に<strong>進化</strong>したのかを明らかにすることを目指しています。隕石・探査機回収試料に対して、電子顕微鏡による岩石鉱物学的観察と、微小領域の局所同位体分析やX線分光分析を組み合わせて研究を行っています。</p>
+
+      <h3>初期太陽系における物質進化</h3>
+      <p>炭素質コンドライトに含まれるCa-Al-rich inclusions（CAIs）という物質を用いて、円盤における物質の形成過程や形成環境を調べています。また、微惑星内部における集積物質の変質過程・化学進化にも興味があり、研究を進めています。</p>
+
+      <article id="oxygen" tabindex="-1">
+        <div class="tile-group">
+          <div class="tile" lang="en"><span class="number">8</span><b>O</b><span class="fullname">oxygen</span></div>
+          <div class="tile" lang="en"><span class="number">13</span><b>Al</b><span class="fullname">aluminum</span></div>
+          <div class="tile" lang="en"><span class="number">12</span><b>Mg</b><span class="fullname">magnesium</span></div>
+        </div>
+        <div>
+          <h4 lang="en"><a href="https://doi.org/10.1016/j.gca.2020.08.004">Wada et al. (2020)</a></h4>
+          <p>CAIは、45億6700万年前に原始太陽近傍の高温領域で形成されたと考えられている太陽系最古の物質です。そのため、CAIを調べることで、誕生したばかりの初期太陽系の環境を読み解くことができます。</p>
+          <p>二次イオン質量分析法でCAIを構成する鉱物の酸素同位体組成を測定し、Al–Mg同位体系を用いて形成年代を求めました。その結果、形成領域で<sup>26</sup>Alが均一に分布していたと仮定すると、太陽系誕生から約9万年後（±2万年）に、原始太陽系円盤内のCAI形成領域で<sup>16</sup>Oに富むガスと<sup>16</sup>Oに乏しいガスが共存していた可能性が示されました。</p>
+          <a class="back" href="#elements">↑ 周期表に戻る</a>
+        </div>
+      </article>
+
+      <h3>小天体における宇宙風化とレゴリス進化</h3>
+      <p>炭素質コンドライトの構成鉱物に記録された太陽風照射やレゴリス進化過程を、希ガス同位体イメージングで読み解いています。</p>
+      <article id="helium" tabindex="-1">
+        <div class="tile" lang="en"><span class="number">2</span><b>He</b><span class="fullname">helium</span></div>
+        <div>
+          <h4 lang="en">Wada et al. (<a href="https://doi.org/10.1111/maps.14346">2025</a>, <a href="https://doi.org/10.1111/maps.70161">2026</a>)</h4>
+          <p>希ガスを多く含む隕石（ガスリッチ隕石）は、太陽風に由来する希ガスを多く含む隕石のことで、隕石の母天体に存在していたレゴリスが起源と考えられています。このガスリッチ隕石中の太陽風由来の希ガスの分布を明らかにすることができれば、隕石の母天体の表層進化を解明できると考えました。</p>
+          <p>そこで、二次中性粒子質量分析法という手法を用いたヘリウム同位体イメージング法の開発を行い、自ら開発した手法を用いてガスリッチ炭素質コンドライト Northwest Africa 801 中のヘリウムの分布を可視化した結果、太陽風由来ヘリウム含有粒子は隕石のマトリックス中に網目状に分布していました。この分布は、宇宙風化を受けた粒子が母天体の表面から地下へと運ばれたことを示唆しています。</p>
+          <a class="back" href="#elements">↑ 周期表に戻る</a>
+        </div>
+      </article>
+      <div class="methods" id="methods">
+        <h3>分析手法</h3>
+        <h4>岩石鉱物学的観察</h4>
+        <ul>
+          <li>走査型電子顕微鏡 (JEOL JSM-7000F, JCM-7000; Hitachi SU6600)</li>
+          <li>電子線マイクロアナライザ (JEOL JXA-iHP200F)</li>
+          <li>軟X線発光分光器 (JEOL JS2000)</li>
+        </ul>
+        <h4>同位体分析</h4>
+        <ul>
+          <li>二次イオン質量分析計 (CAMECA IMS1270E7, IMS1280HR)</li>
+          <li>飛行時間型二次中性粒子質量分析計 (JEOL LIMAS)</li>
+        </ul>
+        <h4>放射光実験</h4>
+        <ul><li>X線吸収分光装置（NanoTerasu BL13U VXAS, μXMCD）</li></ul>
+      </div>
+    </section>
+
+    <section id="publications">
+      <h2 lang="en">Publications</h2>
+      <details id="first" open>
+        <summary>筆頭著者 <small></small></summary>
+        <ol class="pub-list" lang="en"></ol>
+      </details>
+      <details id="coauthor" open>
+        <summary>共著 <small></small></summary>
+        <ol class="pub-list" lang="en"></ol>
+      </details>
+      <details id="hayabusa2" open>
+        <summary>はやぶさ2初期分析（化学分析） <small></small></summary>
+        <div class="latest" lang="en">Latest</div>
+        <ol class="pub-list" lang="en"></ol>
+        <details id="earlier-papers">
+          <summary lang="en">See also <small></small></summary>
+          <ol class="pub-list" lang="en" start="2"></ol>
+        </details>
+      </details>
+      <p class="note">業績一覧は<a href="https://researchmap.jp/soheiwada/published_papers">researchmap</a>でもご覧いただけます。</p>
+    </section>
+    <section id="talks">
+      <details id="presentations">
+        <summary><span lang="en">Talks &amp; Presentations</span> <small></small></summary>
+        <ol class="pub-list"></ol>
+        <p class="note"><a href="https://researchmap.jp/soheiwada/presentations">researchmapで講演・口頭発表等を見る</a></p>
+      </details>
+    </section>
+    <section id="teaching">
+      <h2 lang="en">Teaching</h2>
+      <ul class="courses">
+        <li><span class="term">2026年〜現在</span><div><span class="course">地球科学概論I</span><span class="role">（非常勤講師）</span><div class="meta">慶應義塾大学 理工学部</div></div></li>
+        <li><span class="term">2021年10月〜2022年2月</span><div><span class="course">地球惑星科学実験Ⅲ</span><span class="role">（TA、実験補助）</span><div class="meta">北海道大学理学部地球惑星科学科</div></div></li>
+        <li><span class="term">2021年4月〜2021年9月</span><div><span class="course">地球惑星科学セミナー</span><span class="role">（TF、授業補助）</span><div class="meta">北海道大学理学部地球惑星科学科</div></div></li>
+        <li><span class="term">2020年4月〜2020年9月</span><div><span class="course">地球惑星物質科学実習</span><span class="role">（TA、実習補助）</span><div class="meta">北海道大学理学部地球惑星科学科</div></div></li>
+        <li><span class="term">2019年10月〜2020年2月</span><div><span class="course">地球惑星科学概論2</span><span class="role">（TA、授業補助）</span><div class="meta">北海道大学</div></div></li>
+      </ul>
+    </section>
+    <section id="cv">
+      <h2 lang="en">CV</h2>
+      <!-- PDF完成後に次の行のコメントを外してください。 -->
+      <!-- <p><a href="../cv.pdf">CV (PDF)</a></p> -->
+      <h3>職歴</h3>
+      <ul>
+        <li><span>2025年–現在</span><span>宇宙航空研究開発機構 宇宙科学研究所 宇宙航空プロジェクト研究員</span></li>
+        <li><span>2026年–現在</span><span>慶應義塾大学 理工学部 非常勤講師</span></li>
+        <li><span>2026年–現在</span><span>東京大学 先端科学技術研究センター 客員研究員</span></li>
+        <li><span>2021年–2024年</span><span>日本学術振興会 特別研究員 DC1</span></li>
+      </ul>
+      <h3>学歴</h3>
+      <ul>
+        <li><span>2019年–2025年</span><span>北海道大学大学院 理学院 自然史科学専攻</span></li>
+        <li><span>2014年–2019年</span><span>北海道大学 理学部 地球惑星科学科</span></li>
+        <li><span>2017年</span><span>イルクーツク国立大学（交換留学）</span></li>
+      </ul>
+
+      <h3>所属学会</h3>
+      <ul class="memberships">
+          <li>The Meteoritical Society</li>
+          <li>日本地球惑星科学連合</li>
+          <li>日本地球化学会</li>
+          <li>日本表面真空学会</li>
+        </ul>
+    </section>
+  </main>
+  <footer><span>© Sohei Wada</span><a href="#top">ページ上部へ ↑</a></footer>
+</body>
+</html>

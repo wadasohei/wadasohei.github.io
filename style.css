@@ -1,0 +1,222 @@
+:root {
+  /* 欧文は Optima nova、和文は Hiragino Kaku Gothic ProN。混植でも文字ごとに選択。 */
+  --font-body: "optima-nova-lt-pro", "Optima Nova", Optima, Candara,
+    "hiragino-kaku-gothic-pron", "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    "Yu Gothic", "Noto Sans CJK JP", "Segoe UI", sans-serif;
+  color-scheme: dark;
+  --bg: #090927;
+  --text: #E2E2EB;
+  --muted: #B0B0CA;
+  --line: #424264;
+  --title: #F5F5F7;
+  --link: #B8C9F0;
+  --rule: #656589;
+  --symbol: #AEAEC9;
+  --primary: #F5F5F7;
+  --primary-ink: #090927;
+  --secondary: #344E78;
+  --secondary-ink: #D1DDF0;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #FBFAF7;
+  --text: #242435;
+  --muted: #55566D;
+  --line: #CECED5;
+  --title: #10102F;
+  --link: #294C79;
+  --rule: #ABACBB;
+  --symbol: #585B70;
+  --primary: #090927;
+  --primary-ink: #F5F5F7;
+  --secondary: #CEDBEF;
+  --secondary-ink: #233953;
+}
+* {box-sizing:border-box}
+html {scroll-padding-top: 1.8rem; background:var(--bg); color:var(--text)}
+body {margin:0 auto; max-width:880px; padding:0 32px; font: 17px/1.68 var(--font-body); overflow-wrap:anywhere}
+body:lang(ja) {font-size:16px; line-height:1.96; line-break:strict}
+h1,h2,h3,h4,p,figure,dl,dd,ol,ul {margin:0}
+h1,h2,h3,h4 {font-weight:500; color:var(--title); line-height:1.4}
+h1 {font-size:2.8rem; letter-spacing:.012em; line-height:1.16}
+h1:lang(ja) {font-size:2.35rem; letter-spacing:.07em}
+h2 {font-size:1.77rem; margin-bottom:1.2rem; letter-spacing:.018em}
+h3 {font-size:1.22rem; margin:2rem 0 .7rem}
+h3:lang(ja) {font-size:1.09rem; font-weight:500}
+h4 {font-size:1em; margin:1.25rem 0 .3rem}
+small {font-size:.88em}
+p+p {margin-top:.8rem}
+a, button, summary {color:var(--link);text-underline-offset:.23em;text-decoration-thickness:1px;cursor:pointer}
+a:hover, button:hover, summary:hover {color:var(--title)}
+a:focus-visible,button:focus-visible,summary:focus-visible {outline:2px solid var(--link);outline-offset:4px}
+button {border:0;padding:0;font:inherit;background:none}
+ul {padding-left:1.3rem}
+li::marker {color:var(--muted)}
+li+li {margin-top:.26rem}
+sup {line-height:0;font-size:.73em}
+.top,nav,.utilities,.links,footer,.byline {display:flex;flex-wrap:wrap;align-items:center}
+.top {justify-content:space-between;gap:.45rem 1rem;min-height:68px;border-bottom:1px solid var(--line);font-size:.95rem}
+nav {gap:.2rem 1.32rem}
+.utilities {gap:.72rem}
+.utilities span {color:var(--rule)}
+.top a, .top button {text-decoration:none;color:var(--text);padding:.38em 0}
+.top a:hover,.top button:hover {text-decoration:underline}
+.intro {display:grid; grid-template-columns:1fr 155px; column-gap:2.6rem;align-items:start;margin:2.4rem 0 0}
+.portrait {grid-column:2;grid-row:1/4; width:100%;height:auto;align-self:start;margin-top:.34rem}
+.name {grid-column:1; grid-row:1}
+.japanese-name {color:var(--muted);font-size:.94rem;letter-spacing:.14em;margin-top:5px}
+:lang(ja) .japanese-name:lang(en) {letter-spacing:.06em;font-size:1.18rem}
+.tagline {margin:1rem 0 .25rem;line-height:1.67;grid-column:1}
+.tagline:lang(ja) {line-height:1.9; font-size:.965rem}
+.email {display:block;font-size:1rem;margin-top:.48rem}
+.links {grid-column:1;gap:0 1.25rem;font-size:1rem}
+.links a {padding:.16em 0}
+figure {margin:2.1rem auto 2rem;max-width:726px}
+.table {display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:repeat(7,1fr) .32fr repeat(2,1fr);gap:clamp(2px,.35vw,4px);container-type:inline-size}
+.element {display:grid;place-items:center;line-height:1;letter-spacing:0;min-width:0;aspect-ratio:1; border:1px solid var(--rule);font-size:clamp(9px,2.21cqw,16px);color:var(--symbol);text-decoration:none;position:relative}
+.element.primary {background:var(--primary);color:var(--primary-ink);border-color:var(--primary)}
+.element.secondary {background:var(--secondary);color:var(--secondary-ink);border-color:var(--secondary)}
+.element:is(a,button):hover,.element:is(a,button):focus-visible {outline:1px solid var(--primary);outline-offset:2px;z-index:1}
+/* 周期表の空き部分に、名前を構成する4元素を表示する。 */
+#sohei {color:inherit;letter-spacing:inherit;vertical-align:baseline}
+#name-elements {
+  grid-area:1 / 3 / 4 / 13;
+  place-self:center;
+  display:flex;
+  gap:.24em;
+  font-size:clamp(15px,2.55cqw,19px);
+  line-height:1;
+}
+#name-elements[hidden] {display:none}
+#name-elements span {
+  display:grid;
+  place-items:center;
+  width:1.85em;
+  aspect-ratio:1;
+  background:var(--secondary);
+  color:var(--secondary-ink);
+}
+#name-elements .highlight {background:var(--primary);color:var(--primary-ink)}
+@media (hover:hover) {
+  #name-elements span:hover {background:var(--primary);color:var(--primary-ink)}
+}
+figcaption {font-size:1.01rem;line-height:1.5;text-align:center;color:var(--muted);margin-top:1rem;font-style:italic}
+section {padding:1.25rem 0 2.5rem;border-top:1px solid var(--line)}
+.profile-list {display:grid;grid-template-columns:9rem 1fr;gap:.42rem 1.5rem}
+dt,.meta,.back,.note {color:var(--muted)}
+.research-questions {text-wrap:pretty}
+#research > p:first-of-type strong {font-weight:500}
+.age,.research-questions + p em {white-space:nowrap}
+article {display:grid; grid-template-columns:5.1rem 1fr;gap:1.35rem;margin:1.55rem 0 2rem}
+.tile {background:var(--secondary);color:var(--secondary-ink);align-self:start;display:flex;flex-direction:column;justify-content:space-between; align-items:center;aspect-ratio:1/1.08;line-height:1;padding:7px 8px 9px;font-size:.82rem}
+.tile span:first-child {align-self:flex-start}
+.tile b {font-size:2.05rem;font-weight:500}
+article h4 {margin:0 0 .44rem;font-size:1.15rem}
+article p {font-size:.96em}
+.note,.back {font-size:.86rem}
+.back {display:inline-block;margin-top:.64rem}
+:root[data-theme="light"] .tile {background:#E4E4E6;color:#37373F}
+.methods ul {font-size:.96em}
+.methods h4:lang(en) {font-weight:600}
+summary {font-size:1.22rem;line-height:1.5;padding:.75rem 0}
+summary small {margin-left:.56rem;color:var(--muted);font-size:.85rem}
+details {border-bottom:1px solid var(--line)}
+.pub-list {list-style:none;padding:0;line-height:1.5}
+.pub-list li {margin:0 0 1.4rem}
+.pub-list .title {font-size:1.07rem;color:var(--title);text-decoration:none}
+a.title:hover {text-decoration:underline}
+.byline,.meta {font-size:.94rem}
+.byline {display:block;margin:.23rem 0 .08rem}
+.byline strong {font-weight:600}
+.meta a {margin-left:.8rem}
+#publications>p {margin-top:1.1rem}
+#cv h3:first-of-type {margin-top:0}
+#cv ul {list-style:none;padding:0}
+#cv li {display:grid;grid-template-columns:9rem 1fr;gap:1rem}
+#cv li span:first-child {color:var(--muted)}
+#cv .memberships li {display:block}
+footer {border-top:1px solid var(--line);justify-content:space-between;padding:1.35rem 0 2rem;color:var(--muted);font-size:.92rem}
+@media(max-width:735px){
+ body {padding:0 20px}
+ .intro {grid-template-columns:1fr 116px;column-gap:1.4rem;margin-top:1.7rem}
+ .portrait {grid-row:1/3}
+ .links {grid-column:1/-1}
+ nav {gap:.1rem .75rem}
+ .top {font-size:.87rem}
+ .profile-list,#cv li {grid-template-columns:7.5rem 1fr;gap:.55rem .8rem}
+}
+@media(max-width:610px){
+ body {padding:0 16px;font-size:16px}
+ body:lang(ja) {font-size:15px}
+ .top {padding:.5rem 0 .68rem;gap:0}
+ .utilities {order:-1;margin-left:auto}
+ nav {width:100%;justify-content:space-between;gap:0 .38rem;font-size:clamp(.71rem,3.36vw,.92rem)}
+ .intro {grid-template-columns:1fr min(25vw,105px);gap:0 1rem;align-items:center}
+ .portrait {grid-row:1;margin-top:0}
+ .tagline {grid-column:1/-1}
+ h1 {font-size:clamp(1.7rem,7.7vw,2.3rem)}
+ h1:lang(ja) {font-size:1.9rem}
+ .links {gap:0 1rem;font-size:.94rem}
+ figure {margin:1.6rem auto}
+ .table {grid-template-rows:repeat(7,minmax(23px,1fr)) .32fr repeat(2,minmax(23px,1fr));gap:2px}
+ .element {aspect-ratio:auto;min-height:max(23px,5.03cqw);font-size:clamp(9px,2.9cqw,13px)}
+ .element:is(a,button)::after {content:"";position:absolute;inset:-1px -4px}
+ .element[tabindex="-1"]::after {inset:-1px}
+ figcaption {font-size:.9rem}
+ .profile-list,#cv li {grid-template-columns:1fr;gap:0}
+ dt:not(:first-child),#cv li+li {margin-top:.7rem}
+ dt {font-size:.9rem}
+ article {grid-template-columns:3.9rem 1fr;gap:0 .95rem}
+ article > div:last-child {display:contents}
+ article h4 {align-self:center;margin:0;font-size:1rem}
+ article p,.back {grid-column:1/-1;margin-top:.7rem}
+ article p {font-size:1em}
+ .tile {font-size:.69rem;padding:5px 5px 7px}
+ .tile b {font-size:1.55rem}
+ section {padding-bottom:1.8rem}
+ h2 {font-size:1.55rem}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+dialog {padding:1.7rem 2.9rem;border:1px solid var(--rule);text-align:center;color:var(--text);background:var(--bg);max-width:95%}
+dialog::backdrop {background:#030315a8}
+dialog .tile {width:5.3rem;margin:0 auto 1rem}
+dialog button {margin-top:.8rem;text-decoration:underline;font-size:.92rem}
+.tile-group {display:grid;align-self:start;gap:6px;justify-items:center}
+.tile-group .tile {width:4.75rem;min-width:0;padding:5px 4px 7px;font-size:.75rem}
+.tile-group b {font-size:1.85rem}
+.tile-group .fullname {font-size:.7rem;white-space:nowrap}
+.latest {color:var(--muted);font-size:.92rem;margin:.25rem 0 .5rem}
+#earlier-papers {border:0}
+#earlier-papers>summary {font-size:1rem;padding:0 0 1.1rem}
+#presentations {border:0}
+#presentations>summary {font-size:1.65rem;letter-spacing:.01em;color:var(--title);padding:0}
+#presentations>summary::marker {font-size:1.03rem;color:var(--link)}
+#presentations[open]>summary {margin-bottom:1.45rem}
+#talks {padding-bottom:1.25rem}
+.courses {list-style:none;padding:0}
+.courses li {display:grid;grid-template-columns:13rem 1fr;gap:1.2rem;line-height:1.65}
+.courses li+li {margin-top:1.3rem}
+.course {font-weight:500;color:var(--title)}
+.term,.role {font-size:.91rem;color:var(--muted)}
+@media(max-width:735px) {
+  .courses li {grid-template-columns:1fr;gap:.15rem}
+}
+@media(max-width:610px) {
+  #oxygen {grid-template-columns:1fr}
+  #oxygen .tile-group {display:flex;gap:6px;margin-bottom:.85rem}
+  #oxygen h4 {margin-bottom:0}
+  .tile-group .tile {width:4.625rem}
+  .tile-group .fullname {font-size:.68rem}
+  #presentations>summary {font-size:1.36rem}
+  #hayabusa2>summary {font-size:1.04rem}
+  #hayabusa2>summary small {margin-left:.15rem}
+}
+
+/* Hiragino A: Japanese W3 / W6; English retains Optima nova. */
+body:lang(ja) {font-weight:300}
+h1:lang(ja), .course:lang(ja), .japanese-name:lang(ja) {font-weight:300}
+h3:lang(ja), h4:lang(ja), strong:lang(ja), #research > p:first-of-type strong:lang(ja) {font-weight:600}
+body:lang(ja) [lang="en"] {font-weight:400}
+body:lang(ja) :is(h1,h2,h3,h4):lang(en) {font-weight:500}
+body:lang(ja) .methods h4:lang(en) {font-weight:600}
