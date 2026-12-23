@@ -35,7 +35,7 @@ if (stickyHeader) {
 // 研究が進んだら、該当する行のコメントを外すだけで連動を追加できる。
 const isotopePairs = [
   ['Al', 'Mg'], // 26Al–26Mg
-  ['Mn', 'Cr'], // 53Mn–53Cr
+  // ['Mn', 'Cr'], // 53Mn–53Cr（記事掲載時に有効化）
   // ['I', 'Xe'],  // 129I–129Xe
 ];
 const periodicTable = document.querySelector('#elements .table');
