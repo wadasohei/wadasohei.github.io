@@ -15,60 +15,236 @@ toggle.addEventListener('click', () => {
   try { localStorage.setItem('wada-theme', root.dataset.theme); } catch {}
 });
 
-// 名前に触れると4文字、周期表の該当元素に触れるとその1文字を強調する。
+// 周期表の相互ハイライト。元素ペアはこの配列で管理する。
+// 研究が進んだら、該当する行のコメントを外すだけで連動を追加できる。
+const isotopePairs = [
+  ['Al', 'Mg'], // 26Al–26Mg
+  // ['Mn', 'Cr'], // 53Mn–53Cr
+  // ['I', 'Xe'],  // 129I–129Xe
+];
+const periodicTable = document.querySelector('#elements .table');
+const elementCells = new Map(
+  [...periodicTable.querySelectorAll('.element')].map(cell => [cell.textContent.trim(), cell])
+);
+
+// ペアの片方を強調し、もう片方を少し明るい青にする。リンク先は変更しない。
+const pairedSymbols = new Set(isotopePairs.flat());
+let pairHover = null;
+let pairFocus = null;
+function renderPair() {
+  const active = pairHover || pairFocus;
+  const partners = new Set(isotopePairs.filter(pair => pair.includes(active)).flat());
+  partners.delete(active);
+  for (const symbol of pairedSymbols) {
+    const cell = elementCells.get(symbol);
+    cell?.classList.toggle('pair-active', symbol === active);
+    cell?.classList.toggle('pair-partner', partners.has(symbol));
+  }
+}
+for (const symbol of pairedSymbols) {
+  const cell = elementCells.get(symbol);
+  if (!cell) continue;
+  // 将来追加したリンク未設定の元素も、キーボードで強調できる。
+  if (!cell.matches('a[href], button')) cell.tabIndex = 0;
+  cell.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'touch') return;
+    pairHover = symbol;
+    renderPair();
+  });
+  cell.addEventListener('pointerleave', () => {
+    if (pairHover === symbol) pairHover = null;
+    renderPair();
+  });
+  cell.addEventListener('focus', () => {
+    if (cell.matches(':focus-visible')) pairFocus = symbol;
+    renderPair();
+  });
+  cell.addEventListener('blur', () => {
+    if (pairFocus === symbol) pairFocus = null;
+    renderPair();
+  });
+}
+window.addEventListener('blur', () => {
+  pairHover = pairFocus = null;
+  renderPair();
+});
+
+// 名前の4文字と周期表を双方向に連動させる。
 const nameButton = document.getElementById('sohei');
 const nameElements = document.getElementById('name-elements');
 if (nameButton && nameElements) {
+  const sequence = ['S', 'O', 'He', 'I'];
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let pinned = false;
-  let over = null;
-  let focused = null;
+  let revealed = false;
+  let nameHover = false;
+  let tableHover = false;
+  let cellHover = null;
+  let cellFocus = null;
+  let logoHover = false;
+  let logoSymbol = null;
+  let scanning = false;
+  let scanSymbol = null;
+  let scanTimer = null;
+  let hideTimer = null;
+
   function renderName() {
-    const active = over || focused;
-    nameElements.hidden = !pinned && !active;
-    nameButton.setAttribute('aria-expanded', String(!nameElements.hidden));
-    for (const cell of nameElements.children) {
-      cell.classList.toggle('highlight', cell.textContent === active?.textContent);
+    const visible = pinned || revealed || nameHover || !!cellFocus || logoHover || scanning;
+    const active = scanning ? scanSymbol : logoSymbol || cellHover || cellFocus;
+    nameElements.hidden = !visible;
+    nameButton.setAttribute('aria-expanded', String(visible));
+    periodicTable.classList.toggle('is-scanning', scanning);
+    for (const symbol of sequence) {
+      elementCells.get(symbol)?.classList.toggle('name-highlight', active === symbol);
+    }
+    for (const tile of nameElements.children) {
+      tile.classList.toggle('highlight', tile.textContent === active);
     }
   }
-  for (const target of [nameButton, ...document.querySelectorAll('.table .element.primary')]) {
-    target.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'touch') return;
-      over = target;
-      renderName();
-    });
-    target.addEventListener('pointerleave', () => {
-      if (over === target) over = null;
-      renderName();
-    });
-    if (target !== nameButton) {
-      target.addEventListener('focus', () => {
-        if (target.matches(':focus-visible')) focused = target;
-        renderName();
-      });
-      target.addEventListener('blur', () => {
-        focused = null;
-        renderName();
-      });
-    }
+  function reveal() {
+    clearTimeout(hideTimer);
+    revealed = true;
+    renderName();
   }
+  function scheduleHide() {
+    clearTimeout(hideTimer);
+    if (pinned || nameHover || tableHover || logoHover || cellFocus) return;
+    // 名前から周期表へ移動する間、ロゴが消えないよう短い猶予を設ける。
+    hideTimer = setTimeout(() => {
+      revealed = false;
+      renderName();
+    }, 700);
+  }
+  function stopScan() {
+    clearTimeout(scanTimer);
+    scanning = false;
+    scanSymbol = null;
+    renderName();
+  }
+  function startScan() {
+    stopScan();
+    if (motion.matches) return;
+    let index = 0;
+    scanning = true;
+    function step() {
+      if (index === sequence.length) {
+        stopScan();
+        return;
+      }
+      scanSymbol = sequence[index++];
+      renderName();
+      scanTimer = setTimeout(step, 180);
+    }
+    step();
+  }
+
+  nameButton.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'touch') return;
+    nameHover = true;
+    reveal();
+  });
+  nameButton.addEventListener('pointerleave', () => {
+    nameHover = false;
+    scheduleHide();
+  });
   nameButton.addEventListener('click', () => {
     pinned = !pinned;
-    if (!pinned) over = null;
+    if (pinned) reveal();
+    else {
+      nameHover = false;
+      revealed = false;
+      stopScan();
+    }
     renderName();
   });
+  periodicTable.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'touch') return;
+    tableHover = true;
+    clearTimeout(hideTimer);
+  });
+  periodicTable.addEventListener('pointerleave', () => {
+    tableHover = false;
+    scheduleHide();
+  });
+
+  for (const symbol of sequence) {
+    const cell = elementCells.get(symbol);
+    if (!cell) continue;
+    cell.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'touch') return;
+      cellHover = symbol;
+      stopScan();
+      reveal();
+    });
+    cell.addEventListener('pointerleave', () => {
+      if (cellHover === symbol) cellHover = null;
+      renderName();
+      scheduleHide();
+    });
+    cell.addEventListener('focus', () => {
+      if (cell.matches(':focus-visible')) {
+        cellFocus = symbol;
+        reveal();
+      }
+    });
+    cell.addEventListener('blur', () => {
+      if (cellFocus === symbol) cellFocus = null;
+      renderName();
+      scheduleHide();
+    });
+  }
+
+  // ロゴ全体に触れると一度だけスキャン。終了後は触れている文字を強調。
+  nameElements.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'touch') return;
+    logoHover = true;
+    reveal();
+    startScan();
+  });
+  nameElements.addEventListener('pointerleave', () => {
+    logoHover = false;
+    logoSymbol = null;
+    stopScan();
+    scheduleHide();
+  });
+  for (const tile of nameElements.children) {
+    tile.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'touch') return;
+      logoSymbol = tile.textContent;
+      renderName();
+    });
+    tile.addEventListener('pointerleave', () => {
+      if (logoSymbol === tile.textContent) logoSymbol = null;
+      renderName();
+    });
+  }
+  // タップまたはキーボードでロゴを操作しても一度だけ再生する。
+  nameElements.addEventListener('click', () => {
+    reveal();
+    startScan();
+  });
+  nameElements.addEventListener('focus', () => {
+    if (nameElements.matches(':focus-visible')) reveal();
+  });
+  nameElements.addEventListener('blur', scheduleHide);
+
   function dismissName() {
-    pinned = false;
-    over = null;
-    focused = null;
-    renderName();
+    clearTimeout(hideTimer);
+    pinned = revealed = nameHover = tableHover = logoHover = false;
+    cellHover = cellFocus = logoSymbol = null;
+    stopScan();
   }
   document.addEventListener('pointerdown', event => {
-    if (!nameButton.contains(event.target) && !nameElements.contains(event.target)) dismissName();
+    if (!nameButton.contains(event.target) && !periodicTable.contains(event.target)) dismissName();
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') dismissName();
+    if (event.key === 'Escape') {
+      if (document.activeElement === nameElements) nameButton.focus();
+      dismissName();
+    }
   });
   window.addEventListener('blur', dismissName);
+  motion.addEventListener('change', () => { if (motion.matches) stopScan(); });
 }
 
 // Ti だけに予告を表示。S・I・Xe にはクリック時の処理を設定しない。

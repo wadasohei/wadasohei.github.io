@@ -55,6 +55,71 @@
     @media(max-width:410px){
       .top nav {display:grid;grid-template-columns:repeat(4,auto);gap:0 .35rem;font-size:.84rem}
     }
+    /* Periodic-table interactions: colours only, no change to the idle design. */
+    #elements {
+      --pair-glow:#526E99;
+      --pair-glow-ink:#F5F5F7;
+    }
+    :root[data-theme="light"] #elements {
+      --pair-glow:#AFC2E1;
+      --pair-glow-ink:#233953;
+    }
+    /* Name-only elements retain a softer fill until a research article is available. */
+    #elements {
+      --name-only:#C4C8D8;
+    }
+    :root[data-theme="light"] #elements {
+      --name-only:#41445D;
+    }
+    #elements .element.name-only {
+      background:var(--name-only);
+      border-color:var(--name-only);
+      color:var(--primary-ink);
+    }
+    #elements .table.is-scanning .element.name-only.name-highlight {
+      background:var(--primary);
+      border-color:var(--primary);
+    }
+    #elements .element.pair-partner {
+      background:var(--pair-glow);
+      border-color:var(--pair-glow);
+      color:var(--pair-glow-ink);
+    }
+    #elements .element.pair-active {
+      background:var(--primary);
+      border-color:var(--primary);
+      color:var(--primary-ink);
+    }
+    #elements .element.name-highlight {
+      outline:1px solid var(--primary);
+      outline-offset:2px;
+      z-index:1;
+    }
+    #elements .table.is-scanning .element:not(.name-highlight) {
+      opacity:.52;
+    }
+    #elements #name-elements {
+      font-family:inherit;
+      cursor:pointer;
+    }
+    /* O and He already have published research articles. */
+    #elements #name-elements span.research-linked,
+    #elements #name-elements span.highlight {
+      background:var(--primary);
+      color:var(--primary-ink);
+    }
+    #elements .table.is-scanning #name-elements span:not(.highlight) {
+      background:var(--secondary);
+      color:var(--secondary-ink);
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      #elements .element {
+        transition:background-color 130ms ease,color 130ms ease,border-color 130ms ease,opacity 150ms ease;
+      }
+      #elements #name-elements span {
+        transition:background-color 130ms ease,color 130ms ease;
+      }
+    }
   </style>
 </head>
 <body id="top">
@@ -94,9 +159,9 @@
 
     <figure id="elements" aria-label="Periodic table of research topics">
       <div class="table">
-        <div id="name-elements" hidden role="img" aria-label="S, O, He, I spell Sohei">
-          <span>S</span><span>O</span><span>He</span><span>I</span>
-        </div>
+        <button type="button" id="name-elements" hidden aria-label="S, O, He, I spell Sohei. Play the scan.">
+          <span>S</span><span class="research-linked">O</span><span class="research-linked">He</span><span>I</span>
+        </button>
         <span class="element" style="grid-area:1/1">H</span>
         <a class="element primary" style="grid-area:1/18" href="#helium" aria-label="He · Helium research">He</a>
         <span class="element" style="grid-area:2/1">Li</span>
@@ -112,7 +177,7 @@
         <a class="element secondary" style="grid-area:3/13" href="#oxygen" aria-label="Al · Aluminum and the age of CAIs">Al</a>
         <span class="element" style="grid-area:3/14">Si</span>
         <span class="element" style="grid-area:3/15">P</span>
-        <button class="element primary" style="grid-area:3/16" type="button" tabindex="-1" aria-label="S · sulfur">S</button>
+        <button class="element primary name-only" style="grid-area:3/16" type="button" tabindex="-1" aria-label="S · sulfur">S</button>
         <span class="element" style="grid-area:3/17">Cl</span>
         <span class="element secondary" style="grid-area:3/18">Ar</span>
         <span class="element" style="grid-area:4/1">K</span>
@@ -149,7 +214,7 @@
         <span class="element" style="grid-area:5/14">Sn</span>
         <span class="element" style="grid-area:5/15">Sb</span>
         <span class="element" style="grid-area:5/16">Te</span>
-        <button class="element primary" style="grid-area:5/17" type="button" tabindex="-1" aria-label="I · iodine">I</button>
+        <button class="element primary name-only" style="grid-area:5/17" type="button" tabindex="-1" aria-label="I · iodine">I</button>
         <span class="element secondary" style="grid-area:5/18">Xe</span>
         <span class="element" style="grid-area:6/1">Cs</span>
         <span class="element" style="grid-area:6/2">Ba</span>
